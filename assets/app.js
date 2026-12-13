@@ -1,0 +1,452 @@
+(() => {
+  'use strict';
+  const data = homepage;
+  const root = document.documentElement;
+  const $ = selector => document.querySelector(selector);
+  const dialog = $('#detail');
+  const mobile = matchMedia('(max-width: 930px)');
+  const params = new URLSearchParams(location.search);
+  let lang = params.get('lang') === 'zh' ? 'zh' : 'en';
+  const t = (en, zh) => lang === 'zh' ? zh : en;
+  const local = value => typeof value === 'string' ? value : (value?.[lang] || value?.en || '');
+  const escape = value => String(value).replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tr = value => escape(local(value));
+  const external = 'target="_blank" rel="noopener noreferrer"';
+  const link = (url, html, cls = '') =>
+    `<a class="${cls}" href="${escape(url)}" ${external}>${html}</a>`;
+  const rich = value => tr(value)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, `<a href="$2" ${external}>$1</a>`)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const list = items => `<ul>${items.map(i => `<li>${rich(i)}</li>`).join('')}</ul>`;
+  const paperUrl = p => p.url || `https://arxiv.org/abs/${p.arxiv}`;
+  const pdfUrl = p => p.pdf || (p.arxiv && `https://arxiv.org/pdf/${p.arxiv}`);
+  const filters = {
+    mode: 'any',
+    topics: new Set(data.papers.some(p => p.tags.includes('first')) ? ['first'] : []),
+    years: new Set()
+  };
+
+  // All navigation and heading labels are generated from the same section list.
+  const sections = () => [
+    ['home', '', t('Homepage', '首页')],
+    ['about', '👋', t('About Me', '关于我')],
+    ['news', '🔥', t('News', '最新动态'), data.news.length],
+    ['publications', '📝', t('Publications', '论文'), data.papers.length],
+    ['applications', '💻', t('Applications', '应用'), data.applications.length],
+    ['services', '📖', t('Services', '服务经历'), data.services.length],
+    ['awards', '🎖️', t('Awards', '荣誉奖励'), data.awards.length]
+  ].filter(s => s[3] !== 0);
+
+  const paths = {
+    email: '<rect x="1" y="4" width="22" height="16" rx="2"/><path d="m2 6 10 7L22 6" stroke="var(--panel)" stroke-width="1.7" fill="none"/>',
+    scholar: '<path d="M0 10 12 1l12 9-4 3a9 9 0 0 0-16 0Z"/><circle cx="12" cy="16" r="7"/>',
+    dblp: '<ellipse cx="12" cy="5" rx="9.5" ry="4"/><path d="M2.5 7.8c3 3.6 16 3.6 19 0v4.5c-3 4-16 4-19 0ZM2.5 14.2c3 3.6 16 3.6 19 0v4.6c-3 5.1-16 5.1-19 0Z"/>',
+    github: '<path d="M12 .9a11.3 11.3 0 0 0-3.58 22c.56.1.78-.24.78-.54v-2.12c-3.16.68-3.83-1.34-3.83-1.34-.51-1.32-1.26-1.67-1.26-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.53-2.53-.28-5.19-1.26-5.19-5.62 0-1.24.45-2.26 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.13 1.16a10.8 10.8 0 0 1 5.68 0c2.17-1.47 3.12-1.16 3.12-1.16.63 1.57.23 2.73.11 3.02.74.8 1.18 1.82 1.18 3.06 0 4.37-2.67 5.33-5.2 5.61.41.36.77 1.05.77 2.13v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/>',
+    openreview: '<path d="M3 2h12l4 4v4h-2V7h-4V4H5v16h6v2H3zM7 9h7v2H7zm0 4h4v2H7z"/><path fill-rule="evenodd" d="M10 17q7-11 14 0-7 11-14 0Zm4 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z"/><circle cx="17" cy="17" r="1.6"/>',
+    wechat: '<path d="M5 16C-4 10 2 2 9 2c4 0 8 2 9 6-7-1-12 4-10 9l-4 2Z"/><path d="M20 20c8-5 2-11-4-11s-10 7-4 11q3 2 6 1l3 2Z"/>',
+    orcid: '<circle cx="12" cy="12" r="11"/><text x="4" y="16" font-size="12" fill="var(--panel)">iD</text>',
+    linkedin: '<rect x="1" y="1" width="22" height="22" rx="3"/><text x="5" y="18" font-size="16" fill="var(--panel)">in</text>',
+    xiaohongshu: '<path d="M1 3q6-1 10 2v17q-4-3-10-2Zm22 0q-6-1-10 2v17q4-3 10-2Z"/>',
+    cv: '<text x="0" y="17.5" font-size="16" font-weight="800">CV</text>'
+  };
+  const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
+
+  function renderProfile() {
+    const contacts = [
+      ['email', data.email, data.email && 'mailto:' + data.email],
+      ['wechat', data.wechat, data.wechat ? '#wechat' : ''],
+      ['scholar', 'Google Scholar', data.scholar],
+      ['dblp', 'DBLP', data.dblp],
+      ['github', 'GitHub', data.github],
+      ['openreview', 'OpenReview', data.openreview],
+      ['linkedin', 'LinkedIn', data.linkedin],
+      ['xiaohongshu', t('Xiaohongshu', '小红书'), data.xiaohongshu],
+      ['orcid', 'ORCID', data.orcid],
+      ['cv', t('CV', '简历'), data.cv || '#cv']
+    ];
+    const buttons = contacts.filter(([, , url]) => url).map(([key, label, url]) => {
+      const html = icon(key) + `<span>${escape(label)}</span>`;
+      if (url.startsWith('#')) return `<button type="button" class="contact" data-action="${key}">${html}</button>`;
+      return link(url, html, 'contact ' + key);
+    }).join('');
+    $('#profile').innerHTML = `
+      <a class="portrait" href="#home" aria-label="${t('Homepage', '首页')}">
+        <img src="${escape(data.avatar)}" width="134" height="134" alt="${tr(data.name)}">
+      </a>
+      <div class="identity">
+        <h1><a href="#home">${tr(data.name)}</a></h1>
+        <div class="role">${tr(data.role)}</div>
+        ${link(data.universityUrl, tr(data.university), 'school')}
+      </div>
+      <div class="contacts">${buttons}</div>`;
+  }
+
+  function updateTheme() {
+    const dark = root.dataset.theme === 'dark';
+    const button = $('#theme');
+    const title = dark ? t('Use light theme', '切换到浅色') : t('Use dark theme', '切换到深色');
+    button.setAttribute('aria-label', title);
+    button.title = title;
+    button.textContent = dark ? '☀️' : '🌙';
+  }
+
+  function renderNav() {
+    const nav = $('#navigation');
+    nav.setAttribute('aria-label', t('Main navigation', '主导航'));
+    nav.innerHTML = `
+      <button type="button" id="menu" aria-controls="links" aria-expanded="false">
+        <span aria-hidden="true">☰</span> ${t('Menu', '导航')}
+      </button>
+      <div id="links">
+        ${sections().map(([id, , label]) => `<a href="#${id}">${label}</a>`).join('')}
+      </div>
+      <div class="switches">
+        <button id="theme" type="button"></button>
+        <button type="button" id="language" lang="${t('zh-CN', 'en')}">${t('中文', 'English')}</button>
+      </div>`;
+    updateTheme();
+  }
+
+  function researchLinks() {
+    const links = [];
+    if (data.scholar) {
+      const c = data.citations;
+      const badge = c ? `<span class="stat" title="${t('As of ', '截至 ')}${escape(c.asOf)}">${icon('scholar')}Citations<b>${escape(c.total)}</b></span>` : '';
+      links.push(link(data.scholar, 'Google Scholar' + badge));
+    }
+    if (data.github) {
+      const badge = data.githubStars != null ? `<span class="stat">${icon('github')}Stars<b>${escape(data.githubStars)}</b></span>` : '';
+      links.push(link(data.github, 'GitHub' + badge));
+    }
+    return links.length ? t(' For more information, see my ', '更多信息请见我的 ') +
+      links.join(t(' and ', ' 和 ')) + t('.', '。') : '';
+  }
+
+  function newsEntry(entry) {
+    const [year, month] = entry.date.split('-');
+    const months = 'Jan. Feb. Mar. Apr. May Jun. Jul. Aug. Sep. Oct. Nov. Dec.'.split(' ');
+    const date = t(months[+month-1] + ' ' + year, year + ' 年 ' + Number(month) + ' 月');
+    return `<li><time datetime="${escape(entry.date)}">[${date}]</time> ${rich(entry)}</li>`;
+  }
+
+  const pubTitle = () => t('Publications & Preprints', '论文与预印本');
+  const serviceList = () => data.services.map(s => `<h3>${tr(s.title)}</h3>${list(s.items)}`).join('');
+  function renderContent() {
+    const body = {
+      about: () => `<p>${rich(data.about)}</p>
+        <h3><span aria-hidden="true">🔍</span> ${t('Research Topics', '研究方向')}</h3>
+        <p>${rich(data.research)}${researchLinks()}</p>`,
+      news: () => `<div class="news-window" tabindex="0" role="region" aria-labelledby="news-title">
+        <ul>${data.news.map(newsEntry).join('')}</ul></div>`,
+      publications: renderPublicationSection,
+      applications: () => list(data.applications),
+      services: serviceList,
+      awards: () => list(data.awards)
+    };
+    const visits = data.visitors;
+    $('#content').innerHTML = sections().slice(1).map(([id, emoji, label]) =>
+      `<section id="${id}" aria-labelledby="${id}-title">
+        <h2 id="${id}-title"><span aria-hidden="true">${emoji}</span> ${id === 'publications' ? pubTitle() : label}</h2>
+        ${body[id]()}
+      </section>`
+    ).join('') + (visits?.image ? `<section id="visitors"><h2>👀 ${t('Visitors', '访客统计')}</h2>
+        ${link(visits.url || visits.image, `<img loading="lazy" alt="${t('Visitor map', '访客地图')}" src="${escape(visits.image)}">`)}</section>` : '') +
+      `<footer><span>© ${new Date().getFullYear()} ${tr(data.name)}</span>
+        <a href="#home">${t('Back to top', '返回顶部')} ↑</a></footer>`;
+    if (data.papers.length) applyFilters();
+  }
+
+  const tagLabel = key => tr(data.tags[key] || key);
+  const tagButton = (type, key, label, count) => `
+    <button type="button" class="chip" data-filter="${type}" data-value="${escape(key)}">
+      ${label}${count == null ? '' : `<small>${count}</small>`}
+    </button>`;
+
+  function renderPublicationSection() {
+    const all = data.papers.length;
+    const counts = new Map();
+    const years = new Map();
+    for (const p of data.papers) {
+      for (const tag of new Set(p.tags)) counts.set(tag, (counts.get(tag) || 0) + 1);
+      years.set(p.year, (years.get(p.year) || 0) + 1);
+    }
+    const order = [...new Set([...Object.keys(data.tags), ...counts.keys()])];
+    const topics = order.filter(key => counts.has(key)).map(key =>
+      tagButton('topics', key, tagLabel(key), counts.get(key))).join('');
+    const dates = [...years.keys()].sort((a,b) => b-a).map(y => tagButton('years', y, y, years.get(y))).join('');
+    const mode = t('Match', '组合方式');
+    return `<div class="filters">
+      <p>${counts.has('first') ? t('First and co-first author papers are shown by default. ', '默认展示第一作者和共同第一作者论文。') : ''}
+        ${t('Choose topics or years to filter the list. “Any” includes papers matching any selection. “All” requires every selected topic and one of the selected years.', '可按标签和年份筛选。选择“并集”时，匹配任意一项即可。选择“交集”时，论文须符合所有已选标签，年份符合已选年份之一。')}</p>
+      <div class="chip-row modes" role="group" aria-label="${mode}">
+        <strong>${mode}</strong>
+        ${tagButton('mode', 'any', t('Any (Union)', '任一（并集）'))}
+        ${tagButton('mode', 'all', t('All (Intersection)', '全部（交集）'))}
+      </div>
+      <h3 id="topics-label">${t('Filter by topic', '按标签筛选')}</h3>
+      <div class="chip-row" role="group" aria-labelledby="topics-label">
+        ${tagButton('topics', '', t('All Topics', '全部标签'), all)}${topics}
+      </div>
+      <h3 id="years-label">${t('Filter by year', '按年份筛选')}</h3>
+      <div class="chip-row" role="group" aria-labelledby="years-label">
+        ${tagButton('years', '', t('All Years', '全部年份'), all)}${dates}
+      </div>
+      <div class="filter-footer"><span role="status" id="summary"></span>
+        <button class="text-button" type="button" data-filter="clear">${t('Show all', '查看全部')}</button>
+      </div>
+    </div>
+    <div class="papers" tabindex="0" role="region" aria-label="${pubTitle()}">
+      ${data.papers.map(paperMarkup).join('')}
+    </div>
+    <p class="no-papers" hidden>${t('No papers match this combination. Try another topic or year.', '没有符合当前条件的论文，请更换标签或年份。')}</p>
+    <div class="author-note"></div>`;
+  }
+
+  function authorLine(p) {
+    return p.authors.split(',').map(a => {
+      const name = a.trim().replace(/[*#]+$/, '');
+      const marks = a.trim().slice(name.length);
+      const text = name === data.name.en ? `<strong>${escape(name)}</strong>` : escape(name);
+      return text + (marks ? `<sup>${escape(marks)}</sup>` : '');
+    }).join(', ');
+  }
+
+  function paperMarkup(p) {
+    const details = [
+      ['PDF', pdfUrl(p)], ['Code', p.code], ['BibTeX', '#bib'], ['Blog', p.blog], ['OpenReview', p.openreview]
+    ].filter(([,url]) => url).map(([label,url]) => url === '#bib'
+      ? `<button type="button" class="action" data-action="bib">BibTeX</button>`
+      : link(url, label, 'action')).join('');
+    const status = p.tags.includes('preprint') ? t('Preprint', '预印本') : t('Accepted', '已录用');
+    return `<article class="paper" data-paper="${escape(p.id)}">
+      ${p.image ? `<button class="figure" type="button" data-action="figure" aria-label="${t('Enlarge figure for ', '放大图片 ')}${tr(p.name)}">
+        <img src="${escape(p.image)}" alt="${tr(p.name)}" loading="lazy">
+        <span>${escape(p.venue)}</span></button>` : ''}
+      <div class="paper-content">
+        <h3>${link(paperUrl(p), escape(p.title))}</h3>
+        <div class="authors">${authorLine(p)}</div>
+        <div class="conference">${tr(p.conference)}, ${p.year}.</div>
+        <div class="paper-topics">${p.tags.map(key => tagButton('topics', key, tagLabel(key))).join('')}</div>
+        <div class="paper-actions">${details}
+          <span>${escape(p.venue)} ${p.year} · ${status}</span>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function matches(p) {
+    const { topics, years, mode } = filters;
+    const yearMatch = years.has(String(p.year));
+    if (mode === 'all') {
+      return (!years.size || yearMatch) && [...topics].every(tag => p.tags.includes(tag));
+    }
+    return (!topics.size && !years.size) || yearMatch || p.tags.some(tag => topics.has(tag));
+  }
+
+  function applyFilters() {
+    const visible = data.papers.filter(matches);
+    const ids = new Set(visible.map(p => p.id));
+    document.querySelectorAll('.paper').forEach(el => { el.hidden = !ids.has(el.dataset.paper); });
+    document.querySelectorAll('.chip').forEach(el => {
+      const {filter, value} = el.dataset;
+      const field = filters[filter];
+      const active = filter === 'mode' ? field === value : (value ? field.has(value) : field.size === 0);
+      el.setAttribute('aria-pressed', String(active));
+    });
+    const all = data.papers.length;
+    const n = visible.length;
+    $('#summary').textContent = t(`Showing ${n} of ${all} papers`, `显示 ${n} 篇，共 ${all} 篇论文`);
+    $('.no-papers').hidden = n !== 0;
+    $('.papers').hidden = !n;
+    $('.papers').scrollTop = 0;
+    const authors = visible.map(p => p.authors).join('');
+    $('.author-note').textContent = [
+      authors.includes('*') && t('* Equal contribution', '* 共同第一作者'),
+      authors.includes('#') && t('# Corresponding author', '# 通讯作者')
+    ].filter(Boolean).join('  ·  ');
+  }
+
+  function filterPapers(button) {
+    const {filter, value} = button.dataset;
+    if (filter === 'mode') filters.mode = value;
+    else if (filter === 'clear') {
+      filters.topics.clear();
+      filters.years.clear();
+    } else {
+      const set = filters[filter];
+      if (!value) set.clear();
+      else if (set.has(value)) set.delete(value);
+      else set.add(value);
+    }
+    applyFilters();
+    if (button.closest('.paper')) {
+      const matching = [...document.querySelectorAll('.filters .chip')].find(b => b.dataset.value === value);
+      matching?.focus({preventScroll: true});
+      $('.filters').scrollIntoView({block: 'nearest'});
+    }
+    updateNav();
+  }
+
+  function bibtex(p) {
+    if (p.bibtex) return p.bibtex;
+    const authors = p.authors.replace(/[*#]/g, '').split(/,\s*/).join(' and ');
+    const preprint = p.tags.includes('preprint');
+    const field = preprint ? 'journal' : 'booktitle';
+    const venue = preprint ? `arXiv preprint arXiv:${p.arxiv}` : local(p.conference);
+    return `@${preprint ? 'article' : 'inproceedings'}{${p.id}${p.year},
+  title = {{${p.title}}},
+  author = {${authors}},
+  ${field} = {${venue}},
+  year = {${p.year}},
+  url = {${paperUrl(p)}}
+}`;
+  }
+
+  function cvContent() {
+    return `<article class="cv-sheet">
+      <h1>${tr(data.name)}</h1>
+      <p>${tr(data.role)} · ${tr(data.university)}</p>
+      <p class="cv-links">${[
+        [data.email && 'mailto:' + data.email, data.email], [data.scholar, 'Google Scholar'],
+        [data.dblp, 'DBLP'], [data.openreview, 'OpenReview'], [data.github, 'GitHub']
+      ].filter(([url]) => url).map(([url,caption]) => link(url, escape(caption))).join(' · ')}</p>
+      <h2>${t('Education', '教育经历')}</h2><p>${rich(data.education || data.about)}</p>
+      <h2>${t('Research interests', '研究方向')}</h2><p>${rich(data.research)}</p>
+      ${data.papers.length ? `<h2>${pubTitle()}</h2>
+        <ol>${data.papers.map(p => `<li>${link(paperUrl(p), escape(p.title))}<br>${authorLine(p)}.
+          <em>${escape(p.venue)} ${p.year}</em></li>`).join('')}</ol>` : ''}
+      ${data.applications.length ? `<h2>${t('Projects', '项目')}</h2>${list(data.applications)}` : ''}
+      ${data.services.length === 1 ? `<h2>${tr(data.services[0].title)}</h2>${list(data.services[0].items)}` :
+        data.services.length ? `<h2>${t('Services', '服务经历')}</h2>${serviceList()}` : ''}
+      ${data.awards.length ? `<h2>${t('Awards', '荣誉奖励')}</h2>${list(data.awards)}` : ''}
+    </article>`;
+  }
+
+  function showDialog(action, paper) {
+    let heading, body;
+    if (action === 'figure') {
+      heading = tr(paper.name);
+      body = `<img class="large-figure" src="${escape(paper.image)}" alt="${escape(paper.title)}">
+        <p>${link(paperUrl(paper), escape(paper.title))}</p>`;
+    } else if (action === 'bib') {
+      heading = `BibTeX · ${tr(paper.name)}`;
+      const text = bibtex(paper);
+      body = `<pre id="bibtext" tabindex="0">${escape(text)}</pre>
+        <div class="dialog-controls"><button class="action" type="button" id="copy">${t('Copy BibTeX','复制 BibTeX')}</button>
+        <a class="action" download="${escape(paper.id)}.bib" href="data:text/plain;charset=utf-8,${encodeURIComponent(text)}">${t('Download .bib','下载 .bib')}</a>
+        <span id="copy-status" role="status"></span></div>`;
+    } else if (action === 'cv') {
+      heading = t('Curriculum Vitae', '学术简历');
+      body = `<button type="button" id="print" class="action">${t('Print / Save PDF','打印 / 保存 PDF')}</button>${cvContent()}`;
+    } else if (action === 'wechat') {
+      heading = t('WeChat', '微信');
+      body = `<p>${tr(data.wechat)}</p>`;
+    } else return;
+    dialog.className = action + '-dialog';
+    dialog.innerHTML = `<div class="dialog-bar"><h2 id="dialog-title">${heading}</h2>
+      <button type="button" class="close" autofocus aria-label="${t('Close', '关闭')}">×</button></div>${body}`;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    $('.close').onclick = () => dialog.close();
+    if ($('#print')) $('#print').onclick = () => window.print();
+    if ($('#copy')) $('#copy').onclick = async () => {
+      const status = $('#copy-status');
+      try {
+        await navigator.clipboard.writeText($('#bibtext').textContent);
+        status.textContent = t('Copied!', '已复制');
+      } catch {
+        const selection = window.getSelection();
+        selection.selectAllChildren($('#bibtext'));
+        const copied = document.execCommand('copy');
+        status.textContent = copied ? t('Copied!', '已复制') : t('Select and copy the text above.', '请手动复制上方选中的文本。');
+      }
+    };
+  }
+
+  function setMenu(open) {
+    $('#menu').setAttribute('aria-expanded', String(open));
+    $('#navigation').classList.toggle('expanded', open);
+  }
+  function updateNav() {
+    const links = [...document.querySelectorAll('#links a')];
+    let current = '#home';
+    const bottom = window.scrollY + innerHeight >= root.scrollHeight - 2;
+    if (bottom && scrollY > 0) {
+      const clicked = links.find(a => a.hash === location.hash && $(a.hash).getBoundingClientRect().top >= 0);
+      current = clicked?.hash || links.at(-1).hash;
+    } else if (scrollY > 8) {
+      for (const a of links.slice(1)) {
+        if ($(a.hash).getBoundingClientRect().top < (mobile.matches ? 82 : 130)) current = a.hash;
+      }
+    }
+    for (const a of links) {
+      if (a.hash === current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  function render() {
+    root.lang = t('en', 'zh-CN');
+    document.title = local(data.name) + ' | ' + local(data.university);
+    $('.skip').textContent = t('Skip to content', '跳至正文');
+    renderProfile();
+    renderNav();
+    renderContent();
+    updateNav();
+  }
+  function switchLanguage() {
+    const active = $('#links [aria-current]').hash;
+    const top = $(active).getBoundingClientRect().top;
+    const newsScroll = $('.news-window')?.scrollTop;
+    const paperScroll = $('.papers')?.scrollTop;
+    lang = t('zh', 'en');
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    try { history.replaceState(null, '', url); } catch { /* Local files may restrict history. */ }
+    render();
+    if ($('.news-window')) $('.news-window').scrollTop = newsScroll;
+    if ($('.papers')) $('.papers').scrollTop = paperScroll;
+    if (active !== '#home') window.scrollBy({top: $(active).getBoundingClientRect().top - top, behavior: 'instant'});
+    $('#language').focus({preventScroll: true});
+  }
+
+  document.addEventListener('click', event => {
+    const btn = event.target.closest('button');
+    if (btn?.id === 'menu') {
+      setMenu(btn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+    setMenu(false);
+    if (btn?.id === 'theme') {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('homepage-theme', root.dataset.theme); } catch {}
+      updateTheme();
+    } else if (btn?.id === 'language') switchLanguage();
+    else if (btn?.dataset.filter) filterPapers(btn);
+    else if (btn?.dataset.action) {
+      const id = btn.closest('.paper')?.dataset.paper;
+      showDialog(btn.dataset.action, data.papers.find(p => p.id === id));
+    }
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && $('#navigation').classList.contains('expanded')) {
+      setMenu(false);
+      $('#menu').focus();
+    }
+  });
+  mobile.addEventListener('change', () => setMenu(false));
+  window.addEventListener('hashchange', updateNav);
+  window.addEventListener('resize', updateNav);
+  window.addEventListener('scroll', updateNav, {passive:true});
+  render();
+  window.addEventListener('load', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({behavior: 'instant'});
+    updateNav();
+  });
+})();

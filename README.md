@@ -1,0 +1,42 @@
+# 沈天恩 · Tianen Shen
+
+[English](https://nova-lciop-j.github.io/) · [中文主页](https://nova-lciop-j.github.io/zh/)
+
+GitHub Pages 从 `main` 分支根目录发布。页面、字体、头像和论文配图均随站点托管，无需安装依赖。
+
+## 预览
+
+双击 `index.html` 打开英文版，点击导航栏中的“中文”切换语言。也可以直接打开 `zh/index.html`。如需用本地服务器预览，在仓库根目录运行
+
+```powershell
+python -m http.server 8269 --bind 127.0.0.1
+```
+
+浏览器访问 [英文版](http://127.0.0.1:8269/) 或 [中文版](http://127.0.0.1:8269/zh/)。支持 `#news`、`#publications`、`#applications`、`#awards` 等页内链接。
+
+## 编辑资料
+
+常规更新只需改 [profile.js](profile.js)。保存为 UTF-8，刷新页面即可预览。所有部署的文件都能被访客读取，请只放入可以公开的资料。
+
+| 内容 | 更新方法 |
+| --- | --- |
+| 身份、头像、联系方式 | 修改 `name`、`role`、`avatar` 和各平台链接。换照片时可直接替换 `assets/images/avatar.jpg`。空链接会隐藏。 |
+| 个人简介 | 修改 `about`、`research` 和简历中的 `education`。可用 `**强调**` 和 `[链接文字](https://example.com/)`。 |
+| 引用量 | `citations.total` 与 `citations.asOf` 来自本人提供的 Scholar 截图，需要手动更新。设为 `null` 可隐藏徽章。GitHub 星数可填写 `githubStars`。 |
+| 动态 | 在 `news` 开头插入新记录，日期使用 `YYYY-MM`。 |
+| 论文 | 复制 `papers` 中的条目，使用唯一 `id`，补充 `tags`、年份、作者和资源链接。作者名与 `name.en` 一致时自动高亮。作者名后可加 `*` 或 `#` 标注共同一作、通讯作者。 |
+| 论文引用 | 默认从当前条目生成 BibTeX 草稿。如有正式条目，给对应论文加上 `bibtex` 字段，内容为完整 BibTeX 字符串。 |
+| 筛选 | `first` 为一作或共同一作。若有此类论文，初次打开只显示这些论文。“查看全部”清空筛选。主题可以扩展，年份和计数会自动更新。 |
+| 项目、服务经历和获奖 | 修改 `applications`、`services` 和 `awards`。空栏目及其导航会自动隐藏。 |
+| 学术简历 | 默认从本页资料生成，可打印或保存为 PDF。要换成现成简历，请把文件放进 `assets`，将 `cv` 设为 `'assets/cv.pdf'`。 |
+| 访客 | 默认关闭。已有访客地图服务时，将 `visitors` 设为含有 `image` 与 `url` 的对象。图片加载会向统计服务发送网络请求。 |
+
+部署时保留 `index.html`、`profile.js`、`assets/`、`zh/` 和 `.nojekyll` 的相对位置。预览和测试文件夹 `output/` 与 `.playwright-cli/` 已被 Git 忽略，无需上传。
+
+## 资料与出处
+
+- 版式与交互参考[邱翔飞的主页](https://qiu69.github.io/)，使用独立的静态 HTML、CSS 和 JavaScript 实现。
+- 作者信息及头像见 [GitHub](https://github.com/Nova-Lciop-J)，学术主页见 [Google Scholar](https://scholar.google.com/citations?user=_O7KRlAAAAAJ)、[OpenReview](https://openreview.net/profile?id=~Tianen_Shen1) 和 [DBLP](https://dblp.org/pid/429/0821.html)。
+- 论文配图分别取自 [WrapFlow 图 1](https://arxiv.org/html/2607.28035v1)、[SEER 图 3](https://arxiv.org/html/2602.00589v1) 与 [BITS 图 2](https://arxiv.org/html/2609.33303v1)。相关录用信息见[胡吉林老师主页](https://hujilin1229.github.io/)及 [SEER 代码仓库](https://github.com/decisionintelligence/SEER)。
+- 获奖情况来自本人提供的简历与日期，竞赛英文名称见[大赛章程](https://www.aicomp.cn/bylaws)。
+- 使用 Crimson Pro 拉丁字母可变字体，出自 Fontsource。字体许可见 [OFL.txt](assets/fonts/OFL.txt)。
