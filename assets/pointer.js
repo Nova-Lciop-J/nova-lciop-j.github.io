@@ -12,10 +12,16 @@
   let x, y, frame = 0, activeCard = null;
 
   function lightCard(card) {
-    if (activeCard === card) return;
-    activeCard?.removeAttribute('data-lift');
-    activeCard = card;
-    activeCard?.setAttribute('data-lift', '');
+    if (activeCard !== card) {
+      activeCard?.removeAttribute('data-lift');
+      activeCard?.style.removeProperty('--rim-angle');
+      activeCard = card;
+      activeCard?.setAttribute('data-lift', '');
+    }
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    const angle = Math.atan2(y - box.top - box.height / 2, x - box.left - box.width / 2);
+    card.style.setProperty('--rim-angle', (angle + Math.PI / 2).toFixed(3) + 'rad');
   }
 
   function clear() {

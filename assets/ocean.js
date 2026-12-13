@@ -15,6 +15,9 @@
   let frame = 0, last = 0, paused = reduced.matches;
   const ripples = [];
   const bubbles = [];
+  const wakes = [[], []];
+  const mouse = { x: -1000, y: -1000 };
+  let response = 0;
   try { paused ||= localStorage.getItem('ocean-paused') === 'true'; } catch {}
 
   // Sample a humpback's silhouette in local coordinates, nose pointing right.
@@ -28,6 +31,9 @@
   const points = [];
   const atlas = document.createElement('canvas');
   const ink = atlas.getContext('2d');
+  const halo = document.createElement('canvas');
+  halo.width = halo.height = 192;
+  const light = halo.getContext('2d');
   const tile = 36;
   atlas.width = chars.length * tile;
   atlas.height = tile * 3;
@@ -48,11 +54,20 @@
       points.push({ x, y, part, glyph, alpha: .4 + .6 * variation });
     }
   }
+  const flukes = points.filter(p => p.part === 1);
 
   function palette() {
     dark = root.dataset.theme === 'dark';
     const colors = dark ? ['#70b4ef', '#7edbef', '#b1ebff'] : ['#175e9e', '#0a7193', '#165f7f'];
     water = colors[1];
+    // The whale and the smallest flecks share this soft, pre-rendered light.
+    const radiance = light.createRadialGradient(96, 96, 0, 96, 96, 96);
+    radiance.addColorStop(0, dark ? '#46edff' : '#23b8d4');
+    radiance.addColorStop(.46, dark ? '#258cff73' : '#468ee553');
+    radiance.addColorStop(1, '#287de000');
+    light.clearRect(0, 0, 192, 192);
+    light.fillStyle = radiance;
+    light.fillRect(0, 0, 192, 192);
     // Cache the glyphs once per theme, instead of shaping text on every frame.
     ink.clearRect(0, 0, atlas.width, atlas.height);
     ink.font = 'bold 32px Consolas, monospace';
@@ -79,9 +94,21 @@
     for (let i = 0; i < count; i++) {
       bubbles.push({
         x: width * grain(i, 12), y: (height + 30) * grain(i, 31),
-        rise: 4 + grain(i, 5) * 13, size: .55 + grain(i, 21) * 1.65
+        rise: 4 + grain(i, 5) * 13, size: .55 + grain(i, 21) * 1.65,
+        offsetX: 0, offsetY: 0
       });
     }
+    // Stagger a fixed pool over one lifetime, including the first frame.
+    const countPerSide = mobile ? 40 : 116;
+    wakes.forEach((wake, side) => {
+      wake.length = 0;
+      if (mobile && side) return;
+      for (let i = 0; i < countPerSide; i++) {
+        const p = {seed: grain(i, side + 81), life: 2.9 + grain(i, side + 66) * 1.6};
+        release(p, side, time - p.life * i / countPerSide);
+        wake.push(p);
+      }
+    });
     ripples.length = 0;
     draw();
   }
@@ -106,27 +133,85 @@
     return {cx, cy, dx, dy, scale};
   }
 
+  // Use the same moving fluke coordinates for drawing and particle emission.
+  function tailPoint(p, beat, bank) {
+    const u = 1 - p.x / 320;
+    return {
+      x: p.x - 160 + p.y * .26 * cos(beat - 3.7),
+      y: p.y * (.85 + .15 * sin(beat - 3.7)) * bank + 32 * u * u * sin(beat - u * 3.7)
+    };
+  }
+
+  function release(p, side, birth) {
+    const {cx, cy, dx, dy, scale} = pose(side, birth);
+    const tip = flukes[Math.floor(p.seed * flukes.length)];
+    const q = tailPoint(tip, birth * 1.74 + side * 2, .78 + .22 * abs(dy));
+    const speed = scale * (10 + grain(p.seed, 41) * 24);
+    const spread = scale * (q.y * .24 + 11 * sin(birth + p.seed * tau));
+    p.born = birth;
+    p.x = cx + (q.x * dx - q.y * dy) * scale;
+    p.y = cy + (q.x * dy + q.y * dx) * scale;
+    p.vx = -dx * speed - dy * spread;
+    p.vy = -dy * speed + dx * spread - 6;
+    p.radius = (.65 + grain(p.seed, 47) * 1.25) * max(.64, scale);
+    p.offsetX = p.offsetY = 0;
+  }
+
+  // A soft outward push with a slight swirl, easing back to the original path.
+  function disturb(p, x, y) {
+    const dx = x - mouse.x, dy = y - mouse.y;
+    const strength = max(0, 1 - (dx * dx + dy * dy) / 15625) ** 2;
+    p.offsetX += ((.44 * dx - .18 * dy) * strength - p.offsetX) * response;
+    p.offsetY += ((.44 * dy + .18 * dx) * strength - p.offsetY) * response;
+    return strength;
+  }
+
+  function drawWake(side, opacity) {
+    ctx.fillStyle = dark ? '#a1f3ff' : '#107ba8';
+    for (const p of wakes[side]) {
+      if (time - p.born >= p.life) release(p, side, p.born + p.life);
+      const age = time - p.born, fraction = age / p.life;
+      const drift = sin(age * 2.2 + p.seed * tau) * age * 1.6;
+      const x = p.x + p.vx * age + drift, y = p.y + p.vy * age - age * age * 1.3;
+      const near = disturb(p, x, y);
+      const px = x + p.offsetX, py = y + p.offsetY;
+      const radius = p.radius * (1 - fraction * .55 + near * .32);
+      const alpha = opacity * exposure(px) * (1 - fraction) ** 1.45;
+      ctx.globalAlpha = alpha * .62;
+      ctx.drawImage(halo, px - radius * 4, py - radius * 4, radius * 8, radius * 8);
+      ctx.globalAlpha = alpha * (.8 + .2 * cos(age * 4 + p.seed * tau));
+      ctx.beginPath();
+      ctx.arc(px, py, radius, 0, tau);
+      ctx.fill();
+    }
+  }
+
   function swim(side) {
     const {cx, cy, dx, dy, scale} = pose(side, time);
     const clearance = mobile ? .82 - .51 * smooth(scrollY / 200) : .45 + .55 * smooth(margin / 140);
-    const opacity = (dark ? .68 : .5) * clearance;
+    const opacity = (dark ? .75 : .55) * clearance;
     const beat = time * 1.74 + side * 2;
     const size = max(4.5, 11 * scale);
     const fin = sin(beat * .58);
-    const tail = sin(beat - 3.7);
     const bank = .78 + .22 * abs(dy);
+    ctx.save();
+    ctx.globalAlpha = opacity * exposure(cx) * (.2 + .022 * sin(beat));
+    ctx.translate(cx, cy);
+    ctx.transform(dx, dy, -dy, dx, 0, 0);
+    ctx.drawImage(halo, -199 * scale, -123 * scale, 449 * scale, 246 * scale);
+    ctx.restore();
+    drawWake(side, opacity);
 
     for (const p of points) {
       // Travelling stroke increases in amplitude from the shoulders to the tail.
       const u = (320 - p.x) / 320;
       let x = p.x - 160, y = p.y;
       if (p.part === 1) {
-        x += p.y * .26 * cos(beat - 3.7);
-        y *= .85 + .15 * tail;
-      } else if (p.part === 2) {
-        y += (215 - p.x) * .19 * fin;
+        ({x, y} = tailPoint(p, beat, bank));
+      } else {
+        if (p.part === 2) y += (215 - p.x) * .19 * fin;
+        y = y * bank + 32 * u * u * sin(beat - u * 3.7);
       }
-      y = y * bank + 32 * u * u * sin(beat - u * 3.7);
       const px = cx + scale * (x * dx - y * dy);
       const py = cy + scale * (x * dy + y * dx);
       const shimmer = sin(p.x * .041 + p.y * .05 - time * 1.2);
@@ -136,7 +221,7 @@
         px - size / 2, py - size / 2, size, size);
     }
     const eyeX = cx + 100 * dx * scale;
-    ctx.globalAlpha = exposure(eyeX) * opacity * 1.45;
+    ctx.globalAlpha = min(1, exposure(eyeX) * opacity * 1.45);
     ctx.fillStyle = dark ? '#d1f5ff' : '#10547a';
     ctx.beginPath();
     ctx.arc(eyeX, cy + 100 * dy * scale, 2.5 * scale, 0, tau);
@@ -155,15 +240,19 @@
     }
   }
 
-  function draw() {
+  function draw(dt = 0) {
     if (!width || !height) return;
+    response = 1 - Math.exp(-dt * 8);
     ctx.clearRect(0, 0, width, height);
     ctx.strokeStyle = ctx.fillStyle = water;
     ctx.lineWidth = .9;
     for (const b of bubbles) {
-      const y = height + 15 - (b.y + time * b.rise) % (height + 30);
-      const x = b.x + sin(y * .009 + time * .38 + b.rise) * 12;
-      ctx.globalAlpha = exposure(x) * (dark ? .34 : .3) * (.77 + .23 * sin(time + b.x));
+      let y = height + 15 - (b.y + time * b.rise) % (height + 30);
+      let x = b.x + sin(y * .009 + time * .38 + b.rise) * 12;
+      const near = disturb(b, x, y);
+      x += b.offsetX;
+      y += b.offsetY;
+      ctx.globalAlpha = exposure(x) * (dark ? .38 : .33) * (.77 + .23 * sin(time + b.x)) + .28 * near;
       if (b.size < 1.43) ctx.fillRect(x, y, 1.6, 1.6);
       else {
         ctx.beginPath();
@@ -190,9 +279,10 @@
   function tick(now) {
     const elapsed = now - last;
     if (elapsed >= (mobile ? 48 : 32)) {
-      time += min(elapsed, 85) / 1000;
+      const dt = min(elapsed, 85) / 1000;
+      time += dt;
       last = now;
-      draw();
+      draw(dt);
     }
     frame = requestAnimationFrame(tick);
   }
@@ -200,9 +290,11 @@
   const control = document.createElement('button');
   control.type = 'button';
   control.id = 'ocean-toggle';
+  function releaseMouse() { mouse.x = mouse.y = -1000; }
   function sync() {
     cancelAnimationFrame(frame);
     frame = 0;
+    releaseMouse();
     root.toggleAttribute('data-motion-paused', paused);
     const zh = root.lang.startsWith('zh');
     const label = paused
@@ -225,6 +317,14 @@
     try { localStorage.setItem('ocean-paused', String(paused)); } catch {}
     sync();
   });
+  window.addEventListener('pointermove', e => {
+    if (!frame || e.pointerType !== 'mouse' || e.buttons || reduced.matches) return releaseMouse();
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  }, {passive: true});
+  root.addEventListener('pointerleave', releaseMouse);
+  document.addEventListener('pointercancel', releaseMouse);
+  window.addEventListener('blur', releaseMouse);
   window.addEventListener('pointerdown', e => {
     if (!frame || e.button !== 0 || e.target.closest('button, a, dialog, nav')) return;
     if (ripples.length >= 6) ripples.shift();

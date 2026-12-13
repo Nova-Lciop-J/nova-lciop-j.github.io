@@ -5,6 +5,9 @@
   const $ = selector => document.querySelector(selector);
   const dialog = $('#detail');
   const mobile = matchMedia('(max-width: 930px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const allowMotion = () => !root.hasAttribute('data-motion-paused') && !reducedMotion.matches;
+  const ocean = $('#ocean');
   const params = new URLSearchParams(location.search);
   let lang = params.get('lang') === 'zh' ? 'zh' : 'en';
   const t = (en, zh) => lang === 'zh' ? zh : en;
@@ -96,12 +99,34 @@
     button.textContent = dark ? '☀️' : '🌙';
   }
 
+  let crossfade;
+  let themeTimer;
+  function switchTheme() {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const apply = () => {
+      root.dataset.theme = theme;
+      try { localStorage.setItem('homepage-theme', theme); } catch {}
+      updateTheme();
+    };
+    crossfade?.skipTransition();
+    if (!allowMotion()) return apply();
+    if (document.startViewTransition) {
+      // Fade the whole page, including the canvas and gradient surfaces.
+      crossfade = document.startViewTransition(apply);
+    } else {
+      root.classList.add('theme-fade');
+      clearTimeout(themeTimer);
+      apply();
+      themeTimer = setTimeout(() => root.classList.remove('theme-fade'), 360);
+    }
+  }
+
   function renderNav() {
     const nav = $('#navigation');
     nav.setAttribute('aria-label', t('Main navigation', '主导航'));
     nav.innerHTML = `
       <button type="button" id="menu" aria-controls="links" aria-expanded="false">
-        <span aria-hidden="true">☰</span> ${t('Menu', '导航')}
+        <span aria-hidden="true">☰</span> ${t('Menu', '导航')}<small id="current-section" aria-hidden="true"></small>
       </button>
       <div id="links">
         ${sections().map(([id, , label]) => `<a href="#${id}">${label}</a>`).join('')}
@@ -391,21 +416,89 @@
     $('#menu').setAttribute('aria-expanded', String(open));
     $('#navigation').classList.toggle('expanded', open);
   }
+  // Each section enters once. Content stays visible if observation is unavailable.
+  const seen = new Set();
+  const entrances = new Set();
+  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting || !target.isConnected) continue;
+      observer.unobserve(target);
+      seen.add(target.id);
+      if (!allowMotion() || !target.animate) continue;
+      const animation = target.animate([
+        { opacity: 0, transform: 'translateY(14px)' },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 480, easing: 'cubic-bezier(.2,.7,.25,1)' });
+      entrances.add(animation);
+      animation.onfinish = animation.oncancel = () => entrances.delete(animation);
+    }
+  }, {rootMargin: '0px 0px 12px'});
+
+  function watchSections() {
+    if (!observer) return;
+    observer.disconnect();
+    for (const section of document.querySelectorAll('#content > section')) {
+      if (section.getBoundingClientRect().top < innerHeight) seen.add(section.id);
+      else if (!seen.has(section.id)) observer.observe(section);
+    }
+  }
+
+  function stopTransitions() {
+    if (allowMotion()) return;
+    crossfade?.skipTransition();
+    for (const animation of entrances) animation.cancel();
+    root.classList.remove('theme-fade');
+  }
+  new MutationObserver(stopTransitions).observe(root, {attributes: true, attributeFilter: ['data-motion-paused']});
+  reducedMotion.addEventListener('change', stopTransitions);
+
+  let navFrame = 0;
+  function scheduleNav() {
+    if (!navFrame) navFrame = requestAnimationFrame(updateNav);
+  }
   function updateNav() {
+    navFrame = 0;
     const links = [...document.querySelectorAll('#links a')];
-    let current = '#home';
-    const bottom = window.scrollY + innerHeight >= root.scrollHeight - 2;
-    if (bottom && scrollY > 0) {
-      const clicked = links.find(a => a.hash === location.hash && $(a.hash).getBoundingClientRect().top >= 0);
-      current = clicked?.hash || links.at(-1).hash;
-    } else if (scrollY > 8) {
-      for (const a of links.slice(1)) {
-        if ($(a.hash).getBoundingClientRect().top < (mobile.matches ? 82 : 130)) current = a.hash;
+    const maxScroll = Math.max(0, root.scrollHeight - innerHeight);
+    const publications = $('#publications');
+    if (publications) {
+      // Use the real heading position, which varies with screen size and language.
+      const distance = Math.max(1, publications.offsetTop - 90);
+      const depth = Math.min(1, Math.max(0, scrollY / distance));
+      const alpha = 1 - .73 * depth * depth * (3 - 2 * depth);
+      const value = String(+alpha.toFixed(3));
+      if (ocean.style.opacity !== value) ocean.style.opacity = value;
+    }
+    // Reserve a little scroll distance for each short section near the footer.
+    const line = Math.max(94, Math.min(170, innerHeight * .21));
+    const step = Math.min(148, innerHeight * .18, maxScroll / (links.length + 1));
+    let active = links[0];
+    if (scrollY > 8) {
+      for (let i = 1; i < links.length; i++) {
+        const sectionTop = $(links[i].hash).offsetTop;
+        const latest = maxScroll - step * (links.length - 1 - i);
+        if (scrollY + 1 >= Math.min(sectionTop - line, latest)) active = links[i];
+      }
+      // Several anchor links can land at the same scroll limit on a tall screen.
+      const target = links.find(link => link.hash === location.hash);
+      if (target) {
+        const section = $(target.hash);
+        const top = section.offsetTop - scrollY;
+        const anchor = parseFloat(getComputedStyle(section).scrollMarginTop);
+        if (Math.abs(top - anchor) < 2 || (maxScroll - scrollY < 2 && top >= 48)) active = target;
       }
     }
-    for (const a of links) {
-      if (a.hash === current) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
+    const previous = $('#links [aria-current]');
+    if (previous !== active) {
+      previous?.removeAttribute('aria-current');
+      active.setAttribute('aria-current', 'location');
+      $('#current-section').textContent = active === links[0] ? '' : active.textContent;
+    }
+    if (!mobile.matches) {
+      const style = $('#links').style;
+      const x = active.offsetLeft, w = active.offsetWidth;
+      if (style.getPropertyValue('--nav-x') !== x + 'px') style.setProperty('--nav-x', x + 'px');
+      if (style.getPropertyValue('--nav-width') !== w + 'px') style.setProperty('--nav-width', w + 'px');
     }
   }
   function render() {
@@ -415,6 +508,7 @@
     renderProfile();
     renderNav();
     renderContent();
+    watchSections();
     updateNav();
   }
   function switchLanguage() {
@@ -440,11 +534,8 @@
       return;
     }
     setMenu(false);
-    if (btn?.id === 'theme') {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('homepage-theme', root.dataset.theme); } catch {}
-      updateTheme();
-    } else if (btn?.id === 'language') switchLanguage();
+    if (btn?.id === 'theme') switchTheme();
+    else if (btn?.id === 'language') switchLanguage();
     else if (btn?.dataset.filter) filterPapers(btn);
     else if (btn?.dataset.action) {
       const id = btn.closest('.paper')?.dataset.paper;
@@ -463,10 +554,11 @@
     }
   });
   mobile.addEventListener('change', () => setMenu(false));
-  window.addEventListener('hashchange', updateNav);
-  window.addEventListener('resize', updateNav);
-  window.addEventListener('scroll', updateNav, {passive:true});
+  window.addEventListener('hashchange', scheduleNav);
+  window.addEventListener('resize', scheduleNav);
+  window.addEventListener('scroll', scheduleNav, {passive:true});
   render();
+  document.fonts?.ready.then(scheduleNav);
   window.addEventListener('load', () => {
     const target = document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView({behavior: 'instant'});
