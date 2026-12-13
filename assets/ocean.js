@@ -203,6 +203,7 @@
   function sync() {
     cancelAnimationFrame(frame);
     frame = 0;
+    root.toggleAttribute('data-motion-paused', paused);
     const zh = root.lang.startsWith('zh');
     const label = paused
       ? (zh ? '播放背景动画' : 'Play background animation')

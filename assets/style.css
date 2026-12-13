@@ -10,6 +10,8 @@
   color-scheme: dark;
   --bg: #121b29;
   --water: rgb(35 103 147 / 13%);
+  --glow-rgb: 70 194 255;
+  --lift-shadow: 0 10px 26px rgb(2 11 22 / 30%), 0 2px 15px rgb(53 183 241 / 12%);
   --ink: #dadbdf;
   --strong: #f1f2f4;
   --muted: #b9c0cd;
@@ -33,6 +35,8 @@
   color-scheme: light;
   --bg: #fff;
   --water: rgb(94 180 222 / 7%);
+  --glow-rgb: 45 151 221;
+  --lift-shadow: 0 10px 24px rgb(13 78 124 / 12%), 0 2px 6px rgb(13 78 124 / 8%);
   --ink: #41444b;
   --strong: #1f2831;
   --muted: #546376;
@@ -405,6 +409,72 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; padding:
   .dialog-bar { padding: 14px 0; }
   dialog { padding: 0 16px 18px; }
   .cv-sheet h1 { font-size: 24px; }
+}
+/* One shared light follows the pointer, even across opaque card surfaces. */
+#pointer-glow { display: none; }
+@media screen and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  #pointer-glow {
+    display: block;
+    position: fixed;
+    inset: -175px auto auto -175px;
+    width: 350px;
+    height: 350px;
+    z-index: 6;
+    pointer-events: none;
+    user-select: none;
+    border-radius: 50%;
+    opacity: 0;
+    mix-blend-mode: screen;
+    background: radial-gradient(closest-side,
+      rgb(var(--glow-rgb) / 26%),
+      rgb(var(--glow-rgb) / 13%) 16%,
+      rgb(var(--glow-rgb) / 6%) 47%,
+      rgb(var(--glow-rgb) / 0%));
+    transition: opacity .2s ease-out;
+  }
+  #pointer-glow::before {
+    content: "";
+    position: absolute;
+    inset: 160px;
+    border: 1px solid rgb(var(--glow-rgb) / 45%);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgb(var(--glow-rgb) / 18%);
+  }
+  #pointer-glow[data-visible] { opacity: 1; transition: opacity .16s, transform 80ms ease-out; }
+  html[data-theme="light"] #pointer-glow { mix-blend-mode: multiply; }
+
+  :is(.contact, .portrait, .news-window, .filters, .paper, .figure) {
+    transition: transform .22s ease-out, box-shadow .22s, border-color .2s, color .16s;
+  }
+  :is(.contact, .news-window, .filters)[data-lift] {
+    transform: translateY(-3px);
+    border-color: rgb(var(--glow-rgb) / 64%);
+    box-shadow: var(--lift-shadow);
+  }
+  .contact[data-lift] { transform: translateY(-2px); }
+  .portrait[data-lift] {
+    transform: translateY(-3px) scale(1.025);
+    box-shadow: 0 0 0 3px rgb(var(--glow-rgb) / 40%), var(--lift-shadow);
+  }
+  /* Leave space inside the paper scroller for the raised edge and shadow. */
+  .papers { margin-inline: -12px; padding-inline: 12px; }
+  .paper { position: relative; isolation: isolate; }
+  .paper::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 8px -10px;
+    border-radius: 13px;
+    background: var(--panel);
+    border: 1px solid rgb(var(--glow-rgb) / 45%);
+    box-shadow: var(--lift-shadow);
+    opacity: 0;
+    transition: opacity .22s;
+    pointer-events: none;
+  }
+  .paper[data-lift] { transform: translateY(-3px); }
+  .paper[data-lift]::before { opacity: 1; }
+  .paper[data-lift] .figure:hover { transform: scale(1.025); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
