@@ -19,11 +19,16 @@
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, `<a href="$2" ${external}>$1</a>`)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   const list = items => `<ul>${items.map(i => `<li>${rich(i)}</li>`).join('')}</ul>`;
-  const paperUrl = p => p.url || `https://arxiv.org/abs/${p.arxiv}`;
+  const paperUrl = p => p.url || (p.arxiv && `https://arxiv.org/abs/${p.arxiv}`);
   const pdfUrl = p => p.pdf || (p.arxiv && `https://arxiv.org/pdf/${p.arxiv}`);
+  const underReview = p => p.tags.includes('review');
+  const paperTitle = p => paperUrl(p) ? link(paperUrl(p), tr(p.title)) : tr(p.title);
+  const venue = p => [tr(p.venue), p.year].filter(Boolean).join(' ');
+  const reviewLabel = p => `${venue(p)} · <strong>${tr(data.tags.review)}</strong>`;
+  const initialTag = params.get('view') === 'review' && data.papers.some(underReview) ? 'review' : 'first';
   const filters = {
     mode: 'any',
-    topics: new Set(data.papers.some(p => p.tags.includes('first')) ? ['first'] : []),
+    topics: new Set(data.papers.some(p => p.tags.includes(initialTag)) ? [initialTag] : []),
     years: new Set()
   };
 
@@ -130,7 +135,9 @@
     return `<li><time datetime="${escape(entry.date)}">[${date}]</time> ${rich(entry)}</li>`;
   }
 
-  const pubTitle = () => t('Publications & Preprints', '论文与预印本');
+  const pubTitle = () => data.papers.some(underReview)
+    ? t('Publications, Preprints & Submissions', '论文、预印本与在投稿件')
+    : t('Publications & Preprints', '论文与预印本');
   const serviceList = () => data.services.map(s => `<h3>${tr(s.title)}</h3>${list(s.items)}`).join('');
   function renderContent() {
     const body = {
@@ -169,10 +176,10 @@
     const years = new Map();
     for (const p of data.papers) {
       for (const tag of new Set(p.tags)) counts.set(tag, (counts.get(tag) || 0) + 1);
-      years.set(p.year, (years.get(p.year) || 0) + 1);
+      if (p.year) years.set(p.year, (years.get(p.year) || 0) + 1);
     }
     const order = [...new Set([...Object.keys(data.tags), ...counts.keys()])];
-    const topics = order.filter(key => counts.has(key)).map(key =>
+    const topics = order.filter(key => key !== 'review' && counts.has(key)).map(key =>
       tagButton('topics', key, tagLabel(key), counts.get(key))).join('');
     const dates = [...years.keys()].sort((a,b) => b-a).map(y => tagButton('years', y, y, years.get(y))).join('');
     const mode = t('Match', '组合方式');
@@ -193,6 +200,7 @@
         ${tagButton('years', '', t('All Years', '全部年份'), all)}${dates}
       </div>
       <div class="filter-footer"><span role="status" id="summary"></span>
+        ${counts.has('review') ? `<button class="text-button" type="button" data-filter="review">${t('Under Review', '在投')} (${counts.get('review')})</button>` : ''}
         <button class="text-button" type="button" data-filter="clear">${t('Show all', '查看全部')}</button>
       </div>
     </div>
@@ -204,33 +212,36 @@
   }
 
   function authorLine(p) {
-    return p.authors.split(',').map(a => {
+    const authors = local(p.authors);
+    const chinese = /[\u4e00-\u9fff]/.test(authors);
+    return authors.split(',').map(a => {
       const name = a.trim().replace(/[*#]+$/, '');
       const marks = a.trim().slice(name.length);
-      const text = name === data.name.en ? `<strong>${escape(name)}</strong>` : escape(name);
+      const text = [data.name.en, data.name.zh].includes(name) ? `<strong>${escape(name)}</strong>` : escape(name);
       return text + (marks ? `<sup>${escape(marks)}</sup>` : '');
-    }).join(', ');
+    }).join(chinese ? '、' : ', ');
   }
 
   function paperMarkup(p) {
+    const review = underReview(p);
     const details = [
-      ['PDF', pdfUrl(p)], ['Code', p.code], ['BibTeX', '#bib'], ['Blog', p.blog], ['OpenReview', p.openreview]
+      ['PDF', pdfUrl(p)], ['Code', p.code], ['BibTeX', (!review || p.bibtex) && '#bib'], ['Blog', p.blog], ['OpenReview', p.openreview]
     ].filter(([,url]) => url).map(([label,url]) => url === '#bib'
       ? `<button type="button" class="action" data-action="bib">BibTeX</button>`
       : link(url, label, 'action')).join('');
-    const status = p.tags.includes('preprint') ? t('Preprint', '预印本') : t('Accepted', '已录用');
+    const status = review ? '' : p.tags.includes('preprint') ? t('Preprint', '预印本') : t('Accepted', '已录用');
     return `<article class="paper" data-paper="${escape(p.id)}">
       ${p.image ? `<button class="figure" type="button" data-action="figure" aria-label="${t('Enlarge figure for ', '放大图片 ')}${tr(p.name)}">
         <img src="${escape(p.image)}" alt="${tr(p.name)}" loading="lazy">
-        <span>${escape(p.venue)}</span></button>` : ''}
+        <span>${tr(p.venue)}</span></button>` : ''}
       <div class="paper-content">
-        <h3>${link(paperUrl(p), escape(p.title))}</h3>
+        <h3>${paperTitle(p)}</h3>
         <div class="authors">${authorLine(p)}</div>
-        <div class="conference">${tr(p.conference)}, ${p.year}.</div>
-        <div class="paper-topics">${p.tags.map(key => tagButton('topics', key, tagLabel(key))).join('')}</div>
-        <div class="paper-actions">${details}
-          <span>${escape(p.venue)} ${p.year} · ${status}</span>
-        </div>
+        <div class="conference">${review ? reviewLabel(p) : `${tr(p.conference)}, ${p.year}.`}</div>
+        <div class="paper-topics">${p.tags.filter(key => key !== 'review').map(key => tagButton('topics', key, tagLabel(key))).join('')}</div>
+        ${details || status ? `<div class="paper-actions">${details}
+          ${status ? `<span>${venue(p)} · ${status}</span>` : ''}
+        </div>` : ''}
       </div>
     </article>`;
   }
@@ -260,7 +271,9 @@
     $('.no-papers').hidden = n !== 0;
     $('.papers').hidden = !n;
     $('.papers').scrollTop = 0;
-    const authors = visible.map(p => p.authors).join('');
+    const reviewButton = $('[data-filter="review"]');
+    if (reviewButton) reviewButton.setAttribute('aria-pressed', String(filters.topics.has('review')));
+    const authors = visible.map(p => local(p.authors)).join('');
     $('.author-note').textContent = [
       authors.includes('*') && t('* Equal contribution', '* 共同第一作者'),
       authors.includes('#') && t('# Corresponding author', '# 通讯作者')
@@ -269,15 +282,24 @@
 
   function filterPapers(button) {
     const {filter, value} = button.dataset;
+    const wasReview = filters.topics.has('review');
     if (filter === 'mode') filters.mode = value;
-    else if (filter === 'clear') {
+    else if (filter === 'clear' || filter === 'review') {
       filters.topics.clear();
       filters.years.clear();
+      if (filter === 'review' && !wasReview) filters.topics.add('review');
     } else {
+      filters.topics.delete('review');
       const set = filters[filter];
       if (!value) set.clear();
       else if (set.has(value)) set.delete(value);
       else set.add(value);
+    }
+    const url = new URL(location.href);
+    if (filters.topics.has('review')) url.searchParams.set('view', 'review');
+    else url.searchParams.delete('view');
+    if (url.href !== location.href) {
+      try { history.replaceState(null, '', url); } catch { /* Local file preview. */ }
     }
     applyFilters();
     if (button.closest('.paper')) {
@@ -290,12 +312,12 @@
 
   function bibtex(p) {
     if (p.bibtex) return p.bibtex;
-    const authors = p.authors.replace(/[*#]/g, '').split(/,\s*/).join(' and ');
+    const authors = local(p.authors).replace(/[*#]/g, '').split(/,\s*/).join(' and ');
     const preprint = p.tags.includes('preprint');
     const field = preprint ? 'journal' : 'booktitle';
     const venue = preprint ? `arXiv preprint arXiv:${p.arxiv}` : local(p.conference);
     return `@${preprint ? 'article' : 'inproceedings'}{${p.id}${p.year},
-  title = {{${p.title}}},
+  title = {{${local(p.title)}}},
   author = {${authors}},
   ${field} = {${venue}},
   year = {${p.year}},
@@ -314,8 +336,8 @@
       <h2>${t('Education', '教育经历')}</h2><p>${rich(data.education || data.about)}</p>
       <h2>${t('Research interests', '研究方向')}</h2><p>${rich(data.research)}</p>
       ${data.papers.length ? `<h2>${pubTitle()}</h2>
-        <ol>${data.papers.map(p => `<li>${link(paperUrl(p), escape(p.title))}<br>${authorLine(p)}.
-          <em>${escape(p.venue)} ${p.year}</em></li>`).join('')}</ol>` : ''}
+        <ol>${data.papers.map(p => `<li><span class="paper-title">${paperTitle(p)}</span>
+          <em>[${underReview(p) ? reviewLabel(p) : venue(p)}]</em><br>${authorLine(p)}</li>`).join('')}</ol>` : ''}
       ${data.applications.length ? `<h2>${t('Projects', '项目')}</h2>${list(data.applications)}` : ''}
       ${data.services.length === 1 ? `<h2>${tr(data.services[0].title)}</h2>${list(data.services[0].items)}` :
         data.services.length ? `<h2>${t('Services', '服务经历')}</h2>${serviceList()}` : ''}
@@ -327,8 +349,8 @@
     let heading, body;
     if (action === 'figure') {
       heading = tr(paper.name);
-      body = `<img class="large-figure" src="${escape(paper.image)}" alt="${escape(paper.title)}">
-        <p>${link(paperUrl(paper), escape(paper.title))}</p>`;
+      body = `<img class="large-figure" src="${escape(paper.image)}" alt="${tr(paper.title)}">
+        <p>${paperTitle(paper)}</p>`;
     } else if (action === 'bib') {
       heading = `BibTeX · ${tr(paper.name)}`;
       const text = bibtex(paper);

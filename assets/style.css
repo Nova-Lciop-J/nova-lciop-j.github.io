@@ -237,6 +237,13 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 15px 0; f
 .modes .chip { padding: 5px 11px; }
 .filter-footer { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 12px; display: flex; justify-content: space-between; gap: 12px; }
 .text-button { color: var(--accent); font-weight: 600; }
+.filter-footer { align-items: center; flex-wrap: wrap; }
+.filter-footer #summary { margin-right: auto; }
+.filter-footer [aria-pressed="true"] { color: var(--strong); text-decoration: underline; text-underline-offset: 4px; }
+.conference strong { color: var(--accent); font-style: normal; }
+.cv-sheet .paper-title { color: var(--accent); }
+.cv-sheet ol em { display: inline-block; color: var(--muted); font-style: normal; }
+.cv-sheet ol em strong { white-space: nowrap; }
 .papers { max-height: 780px; overflow-y: auto; scroll-margin-top: 80px; }
 .paper { display: flex; align-items: center; gap: 22px; padding: 26px 4px; }
 .paper:not([hidden]) ~ .paper:not([hidden]) { border-top: 1px solid var(--line); }
@@ -396,14 +403,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; padding:
   body:has(.cv-dialog[open]) .layout, #navigation, .skip, .dialog-bar, #print, .filters, .paper-actions, .paper-topics, footer { display: none; }
   #detail.cv-dialog[open] { position: static; margin: 0; width: 100%; max-width: none; max-height: none; overflow: visible; border: 0; box-shadow: none; padding: 0; }
   dialog::backdrop { background: transparent; }
-  .cv-sheet { font-size: 11.25pt; line-height: 1.35; margin: 0; }
-  html[lang="zh-CN"] .cv-sheet { font-size: 11pt; line-height: 1.65; }
+  .cv-sheet { font-size: 10.6pt; line-height: 1.27; margin: 0; }
+  html[lang="zh-CN"] .cv-sheet { font-size: 10.5pt; line-height: 1.45; }
   .cv-sheet h1 { font-size: 20pt; }
-  .cv-sheet h2, html[lang="zh-CN"] .cv-sheet h2 { font-size: 14pt; margin: 15px 0 7px; }
-  .cv-sheet li + li { margin-top: 5px; }
-  html[lang="en"] .cv-sheet { font-size: 11pt; line-height: 1.28; }
-  html[lang="en"] .cv-sheet h2 { margin: 10px 0 5px; }
-  html[lang="en"] .cv-sheet li + li { margin-top: 3px; }
+  .cv-sheet h2, html[lang="zh-CN"] .cv-sheet h2 { font-size: 14pt; margin: 10px 0 5px; }
+  .cv-sheet li + li { margin-top: 3px; }
+  .cv-sheet ol em { font-size: .94em; }
   .layout { display: block; width: 100%; padding: 0; }
   #profile { position: static; padding: 0; }
   .contacts { display: flex; flex-wrap: wrap; justify-content: center; }
