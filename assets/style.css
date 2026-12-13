@@ -401,6 +401,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; padding:
   .cv-sheet h1 { font-size: 20pt; }
   .cv-sheet h2, html[lang="zh-CN"] .cv-sheet h2 { font-size: 14pt; margin: 15px 0 7px; }
   .cv-sheet li + li { margin-top: 5px; }
+  html[lang="en"] .cv-sheet { font-size: 11pt; line-height: 1.28; }
+  html[lang="en"] .cv-sheet h2 { margin: 10px 0 5px; }
+  html[lang="en"] .cv-sheet li + li { margin-top: 3px; }
   .layout { display: block; width: 100%; padding: 0; }
   #profile { position: static; padding: 0; }
   .contacts { display: flex; flex-wrap: wrap; justify-content: center; }

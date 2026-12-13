@@ -123,7 +123,9 @@ const homepage = {
       title: { en: 'Student Leadership', zh: '学生工作' },
       items: [
         { en: '**Class Monitor**, 2024 Cohort, Computer Science Honors Program, East China Normal University',
-          zh: '华东师范大学数据科学与工程学院，2024 级计算机拔尖班**班长**' }
+          zh: '华东师范大学数据科学与工程学院，2024 级计算机拔尖班**班长**' },
+        { en: '**Member**, Science and Technology Innovation Department, School of Software Engineering, 2024',
+          zh: '软件工程学院科技创新部门**成员**，2024 年' }
       ]
     },
     // { title: { en: 'Academic Services', zh: '学术服务' }, items: [{ en: '...', zh: '...' }] },
@@ -148,6 +150,10 @@ const homepage = {
     {
       en: '**Municipal Second Prize** (Team Leader), [China Undergraduate Mathematical Contest in Modeling](https://www.mcm.edu.cn/), November 2025',
       zh: '[全国大学生数学建模大赛](https://www.mcm.edu.cn/)，**市级二等奖**（队长），2025 年 11 月'
+    },
+    {
+      en: '**Outstanding Member**, Science and Technology Innovation Department, School of Software Engineering, 2024',
+      zh: '软件工程学院科技创新部门**“优秀成员”**，2024 年'
     }
   ]
 };
