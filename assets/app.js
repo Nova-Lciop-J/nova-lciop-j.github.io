@@ -130,7 +130,7 @@
     const shortLabels = {
       about: t('About', '关于我'),
       publications: t('Research', '论文'),
-      applications: t('Projects', '项目')
+      applications: t('Applications', '项目')
     };
     nav.setAttribute('aria-label', t('Main navigation', '主导航'));
     nav.innerHTML = `
