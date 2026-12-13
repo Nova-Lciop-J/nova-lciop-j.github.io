@@ -21,16 +21,16 @@ const homepage = {
   visitors: null, // 可选，填入个人统计服务提供的 { image: '图片地址', url: '统计页地址' }
 
   about: {
-    en: 'I am an undergraduate student in the Computer Science Honors Program at the [School of Data Science and Engineering](https://dase.ecnu.edu.cn/), [East China Normal University](https://www.ecnu.edu.cn/) in Shanghai. Since 2024, I have served as class monitor and mental health representative for my cohort. I study how to forecast time series when observations arrive at irregular intervals.',
-    zh: '我是沈天恩，[华东师范大学](https://www.ecnu.edu.cn/)[数据科学与工程学院](https://dase.ecnu.edu.cn/) 2024 级计算机拔尖班本科生，自 2024 年起担任班长兼心理委员。我主要研究不规则时间序列预测，关注观测时间和观测值如何共同影响预测结果。'
+    en: 'I am an undergraduate student in the Computer Science Honors Program at the [School of Data Science and Engineering](https://dase.ecnu.edu.cn/), [East China Normal University](https://www.ecnu.edu.cn/) in Shanghai. Since 2024, I have served as class monitor and mental health representative for my cohort. At the [Decision Intelligence Lab](https://decisionintelligence.github.io/), I study irregular time series forecasting. [Prof. Jilin Hu](https://hujilin1229.github.io/) is my research advisor, and [Xiangfei Qiu](https://qiu69.github.io/), a PhD student in the lab, mentors me in my day-to-day research.',
+    zh: '我是沈天恩，[华东师范大学](https://www.ecnu.edu.cn/)[数据科学与工程学院](https://dase.ecnu.edu.cn/) 2024 级计算机拔尖班本科生，自 2024 年起担任班长兼心理委员。我在[决策智能实验室](https://decisionintelligence.github.io/)研究不规则时间序列预测。我的导师是[胡吉林](https://hujilin1229.github.io/)教授，[邱翔飞](https://qiu69.github.io/)学长指导我的日常科研工作。'
   },
   research: {
     en: 'My research focuses on **time series analysis** and **deep learning**. In medical records, for example, the time between two measurements can tell us something about a patient’s condition. In [WrapFlow](https://arxiv.org/abs/2607.28035), we model these gaps directly. I also work on robust forecasting with noisy or missing observations ([SEER](https://arxiv.org/abs/2602.00589)) and fair evaluation of forecasting methods ([BITS](https://arxiv.org/abs/2609.33303)).',
     zh: '我的研究方向是**时间序列分析**与**深度学习**。以医疗记录为例，两次测量之间的时间间隔本身就可能反映患者的状况。在 [WrapFlow](https://arxiv.org/abs/2607.28035) 中，我们将这类间隔直接纳入连续时间模型。我也研究如何在数据缺失或含有噪声时做出稳健预测（[SEER](https://arxiv.org/abs/2602.00589)），以及如何公平地评估不同的预测方法（[BITS](https://arxiv.org/abs/2609.33303)）。'
   },
   education: {
-    en: '**East China Normal University**, Shanghai, 2024–present. Computer Science Honors Program, School of Data Science and Engineering.',
-    zh: '**华东师范大学**，数据科学与工程学院，计算机拔尖班，2024 年至今。'
+    en: '**East China Normal University**, Shanghai, 2024–present. Computer Science Honors Program, School of Data Science and Engineering. Advised by [Prof. Jilin Hu](https://hujilin1229.github.io/) and mentored by [Xiangfei Qiu](https://qiu69.github.io/).',
+    zh: '**华东师范大学**，数据科学与工程学院，计算机拔尖班，2024 年至今。导师为[胡吉林](https://hujilin1229.github.io/)教授，[邱翔飞](https://qiu69.github.io/)学长指导日常科研工作。'
   },
 
   // 日期格式为 YYYY-MM，按希望展示的顺序填写。
@@ -63,8 +63,8 @@ const homepage = {
       en: 'As team leader, I received a **Municipal Second Prize** with my team in the China Undergraduate Mathematical Contest in Modeling.',
       zh: '我担任队长，带队获得全国大学生数学建模大赛**市级二等奖**。' },
     { date: '2025-10',
-      en: 'I began researching **time series** at the [Decision Intelligence Lab](https://decisionintelligence.github.io/) of East China Normal University.',
-      zh: '我开始在[华东师范大学决策智能实验室](https://decisionintelligence.github.io/)研究**时间序列**。' }
+      en: 'I began researching **time series** at [East China Normal University’s Decision Intelligence Lab](https://decisionintelligence.github.io/), with [Prof. Jilin Hu](https://hujilin1229.github.io/) as my advisor and [Xiangfei Qiu](https://qiu69.github.io/) as my mentor.',
+      zh: '在导师[胡吉林](https://hujilin1229.github.io/)教授的指导和[邱翔飞](https://qiu69.github.io/)学长的带领下，我开始在[华东师范大学决策智能实验室](https://decisionintelligence.github.io/)研究**时间序列**。' }
   ],
 
   // 标签按这个顺序显示，网页只展示有论文的标签。first 表示第一作者或共同一作。
