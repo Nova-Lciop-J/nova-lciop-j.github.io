@@ -39,8 +39,8 @@ const homepage = {
   // 日期格式为 YYYY-MM，按希望展示的顺序填写。
   news: [
     { date: '2026-12',
-      en: 'I led our team to a **National First Prize** in the Algorithm Innovation Track of the [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/) (AIC).',
-      zh: '我担任队长，带队获得[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛）**国家级一等奖**。' },
+      en: 'Competing solo, I won a **National First Prize** in the Algorithm Innovation Track of the [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/) (AIC).',
+      zh: '我单人成队，独立完成参赛作品，获得[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛）**国家级一等奖**。' },
     { date: '2026-12',
       en: 'Our paper [WrapFlow](https://arxiv.org/abs/2607.28035) on continuous-time forecasting for irregular time series was accepted at **AAAI 2027**.',
       zh: '我们关于不规则时间序列连续时间预测的论文 [WrapFlow](https://arxiv.org/abs/2607.28035) 被 **AAAI 2027** 录用。' },
@@ -171,8 +171,8 @@ const homepage = {
   ],
   awards: [
     {
-      en: '**National First Prize** (Team Leader), [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/), Algorithm Innovation Track, December 2026',
-      zh: '[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛），**国家级一等奖**（队长），2026 年 12 月'
+      en: '**National First Prize** (Solo Entry), [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/), Algorithm Innovation Track, December 2026',
+      zh: '[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛），**国家级一等奖**（单人成队，独立完成），2026 年 12 月'
     },
     {
       en: '**Municipal Second Prize** (Team Leader), [China Undergraduate Mathematical Contest in Modeling](https://www.mcm.edu.cn/), November 2026',
