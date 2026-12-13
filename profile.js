@@ -61,7 +61,10 @@ const homepage = {
       zh: '我们关于鲁棒时间序列预测的论文 [SEER](https://arxiv.org/abs/2602.00589) 被 **ICML 2026** 录用。' },
     { date: '2025-11',
       en: 'As team leader, I received a **Municipal Second Prize** with my team in the China Undergraduate Mathematical Contest in Modeling.',
-      zh: '我担任队长，带队获得全国大学生数学建模大赛**市级二等奖**。' }
+      zh: '我担任队长，带队获得全国大学生数学建模大赛**市级二等奖**。' },
+    { date: '2025-10',
+      en: 'I began researching **time series** at the [Decision Intelligence Lab](https://decisionintelligence.github.io/) of East China Normal University.',
+      zh: '我开始在[华东师范大学决策智能实验室](https://decisionintelligence.github.io/)研究**时间序列**。' }
   ],
 
   // 标签按这个顺序显示，网页只展示有论文的标签。first 表示第一作者或共同一作。
