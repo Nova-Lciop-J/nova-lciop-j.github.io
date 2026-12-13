@@ -21,8 +21,8 @@ const homepage = {
   visitors: null, // 可选，填入个人统计服务提供的 { image: '图片地址', url: '统计页地址' }
 
   about: {
-    en: 'I am an undergraduate student in the Computer Science Honors Program at the [School of Data Science and Engineering](https://dase.ecnu.edu.cn/), [East China Normal University](https://www.ecnu.edu.cn/) in Shanghai. I serve as class monitor for the 2024 cohort. I study how to forecast time series when observations arrive at irregular intervals.',
-    zh: '我是沈天恩，[华东师范大学](https://www.ecnu.edu.cn/)[数据科学与工程学院](https://dase.ecnu.edu.cn/) 2024 级计算机拔尖班本科生，现任班长。我主要研究不规则时间序列预测，关注观测时间和观测值如何共同影响预测结果。'
+    en: 'I am an undergraduate student in the Computer Science Honors Program at the [School of Data Science and Engineering](https://dase.ecnu.edu.cn/), [East China Normal University](https://www.ecnu.edu.cn/) in Shanghai. I serve as class monitor and mental health representative for the 2024 cohort. I study how to forecast time series when observations arrive at irregular intervals.',
+    zh: '我是沈天恩，[华东师范大学](https://www.ecnu.edu.cn/)[数据科学与工程学院](https://dase.ecnu.edu.cn/) 2024 级计算机拔尖班本科生，现任班长兼心理委员。我主要研究不规则时间序列预测，关注观测时间和观测值如何共同影响预测结果。'
   },
   research: {
     en: 'My research focuses on **time series analysis** and **deep learning**. In medical records, for example, the time between two measurements can tell us something about a patient’s condition. In [WrapFlow](https://arxiv.org/abs/2607.28035), we model these gaps directly. I also work on robust forecasting with noisy or missing observations ([SEER](https://arxiv.org/abs/2602.00589)) and fair evaluation of forecasting methods ([BITS](https://arxiv.org/abs/2609.33303)).',
@@ -154,8 +154,8 @@ const homepage = {
     {
       title: { en: 'Student Leadership', zh: '学生工作' },
       items: [
-        { en: '**Class Monitor**, 2024 Cohort, Computer Science Honors Program, East China Normal University',
-          zh: '华东师范大学数据科学与工程学院，2024 级计算机拔尖班**班长**' },
+        { en: '**Class Monitor and Mental Health Representative**, 2024 Cohort, Computer Science Honors Program, East China Normal University',
+          zh: '华东师范大学数据科学与工程学院，2024 级计算机拔尖班**班长兼心理委员**' },
         { en: '**Member**, Science and Technology Innovation Department, School of Software Engineering, 2024',
           zh: '软件工程学院科技创新部门**成员**，2024 年' }
       ]
