@@ -232,8 +232,8 @@
     const status = review ? '' : p.tags.includes('preprint') ? t('Preprint', '预印本') : t('Accepted', '已录用');
     return `<article class="paper" data-paper="${escape(p.id)}">
       ${p.image ? `<button class="figure" type="button" data-action="figure" aria-label="${t('Enlarge figure for ', '放大图片 ')}${tr(p.name)}">
-        <img src="${escape(p.image)}" alt="${tr(p.name)}" loading="lazy">
-        <span>${tr(p.venue)}</span></button>` : ''}
+        <img src="${escape(p.thumbnail || p.image)}" alt="${tr(p.imageAlt || p.name)}" loading="lazy">
+        <span>${review ? tr(data.tags.review) : tr(p.venue)}</span></button>` : ''}
       <div class="paper-content">
         <h3>${paperTitle(p)}</h3>
         <div class="authors">${authorLine(p)}</div>
@@ -349,8 +349,9 @@
     let heading, body;
     if (action === 'figure') {
       heading = tr(paper.name);
-      body = `<img class="large-figure" src="${escape(paper.image)}" alt="${tr(paper.title)}">
-        <p>${paperTitle(paper)}</p>`;
+      body = `<img class="large-figure" src="${escape(paper.image)}" alt="${tr(paper.imageAlt || paper.title)}">
+        <div class="figure-caption"><p>${paperTitle(paper)}</p>
+          ${link(paper.image, t('Open full size ↗', '查看原图 ↗'), 'action')}</div>`;
     } else if (action === 'bib') {
       heading = `BibTeX · ${tr(paper.name)}`;
       const text = bibtex(paper);

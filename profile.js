@@ -95,6 +95,11 @@ const homepage = {
       title: 'ARISE: Retrieval-Augmented Forecasting for Irregular Time Series',
       authors: 'Tianen Shen, Hanyin Cheng, Linfeng Wang, Xiangfei Qiu, Xingjian Wu, Chenjuan Guo, Jilin Hu',
       year: 2027, venue: 'ICLR',
+      image: 'assets/images/arise.png', thumbnail: 'assets/images/arise-thumb.png',
+      imageAlt: {
+        en: 'ARISE builds a retrieval memory from dynamic training windows, then retrieves and fuses historical examples to forecast future values.',
+        zh: 'ARISE 离线构建动态窗口和检索记忆库，在线检索并融合历史样本，预测未来时间序列。'
+      },
       tags: ['first', 'forecasting', 'irregular', 'review']
     },
     {
@@ -108,6 +113,11 @@ const homepage = {
         zh: '邱翔飞, 沈天恩, 杨锦涛, 吴行健, 杨彬, 胡吉林'
       },
       venue: { en: 'Chinese Journal of Computers', zh: '《计算机学报》' },
+      image: 'assets/images/spikegnn.png', thumbnail: 'assets/images/spikegnn-thumb.png',
+      imageAlt: {
+        en: 'SpikeGNN combines time-aware event representations, sparse channel graph learning, spiking graph state encoding and trend-residual decoding.',
+        zh: 'SpikeGNN 架构包括时间感知事件表征、稀疏通道图学习、时间感知脉冲图状态编码和查询感知趋势残差解码四个模块。'
+      },
       tags: ['forecasting', 'irregular', 'review']
     },
     {
