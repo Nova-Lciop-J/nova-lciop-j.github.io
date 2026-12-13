@@ -45,8 +45,8 @@ const homepage = {
       en: 'Our paper [WrapFlow](https://arxiv.org/abs/2607.28035) on continuous-time forecasting for irregular time series was accepted at **AAAI 2027**.',
       zh: '我们关于不规则时间序列连续时间预测的论文 [WrapFlow](https://arxiv.org/abs/2607.28035) 被 **AAAI 2027** 录用。' },
     { date: '2026-11',
-      en: 'For the second year in a row, I led our team to a **Municipal Second Prize** in the [China Undergraduate Mathematical Contest in Modeling](https://www.mcm.edu.cn/) (CUMCM).',
-      zh: '我连续两年担任队长，带队获得[全国大学生数学建模大赛](https://www.mcm.edu.cn/)**市级二等奖**。' },
+      en: 'For the second year in a row, I led our team to **Second Prize** in the Shanghai Division of the [China Undergraduate Mathematical Contest in Modeling](https://www.mcm.edu.cn/) (CUMCM).',
+      zh: '我连续两年担任队长，带队获得[全国大学生数学建模大赛](https://www.mcm.edu.cn/)**上海市二等奖**。' },
     { date: '2026-11',
       en: 'I received a **University Scholarship** and was named an **Outstanding Student Leader** for the 2025–2026 academic year at East China Normal University.',
       zh: '我获得华东师范大学**校级奖学金**，并获评 2025–2026 学年华东师范大学**“优秀学生干部”**。' },
@@ -63,8 +63,8 @@ const homepage = {
       en: 'Our paper [SEER](https://arxiv.org/abs/2602.00589) on robust time series forecasting was accepted at **ICML 2026**.',
       zh: '我们关于鲁棒时间序列预测的论文 [SEER](https://arxiv.org/abs/2602.00589) 被 **ICML 2026** 录用。' },
     { date: '2025-11',
-      en: 'As team leader, I received a **Municipal Second Prize** with my team in the China Undergraduate Mathematical Contest in Modeling.',
-      zh: '我担任队长，带队获得全国大学生数学建模大赛**市级二等奖**。' },
+      en: 'I led our team to **Second Prize** in the Shanghai Division of the China Undergraduate Mathematical Contest in Modeling.',
+      zh: '我担任队长，带队获得全国大学生数学建模大赛**上海市二等奖**。' },
     { date: '2025-10',
       en: 'I began researching **time series** at [East China Normal University’s Decision Intelligence Lab](https://decisionintelligence.github.io/), with [Prof. Jilin Hu](https://hujilin1229.github.io/) as my advisor and [Xiangfei Qiu](https://qiu69.github.io/) as my mentor.',
       zh: '在导师[胡吉林](https://hujilin1229.github.io/)教授的指导和[邱翔飞](https://qiu69.github.io/)学长的带领下，我开始在[华东师范大学决策智能实验室](https://decisionintelligence.github.io/)研究**时间序列**。' }
@@ -175,8 +175,8 @@ const homepage = {
       zh: '[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛），**国家级一等奖**（单人成队，独立完成），2026 年 12 月'
     },
     {
-      en: '**Municipal Second Prize** (Team Leader), [China Undergraduate Mathematical Contest in Modeling](https://www.mcm.edu.cn/), November 2026',
-      zh: '[全国大学生数学建模大赛](https://www.mcm.edu.cn/)，**市级二等奖**（队长），2026 年 11 月'
+      en: '**Second Prize, Shanghai Division** (Team Leader), [China Undergraduate Mathematical Contest in Modeling](https://www.mcm.edu.cn/), November 2026',
+      zh: '[全国大学生数学建模大赛](https://www.mcm.edu.cn/)，**上海市二等奖**（队长），2026 年 11 月'
     },
     { en: '**University Scholarship**, East China Normal University, November 2026', zh: '华东师范大学**校级奖学金**，2026 年 11 月' },
     { en: '**Outstanding Student Leader** for the 2025–2026 academic year, East China Normal University, November 2026',
@@ -186,8 +186,8 @@ const homepage = {
       zh: `[中国国际大学生创新大赛](https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html)，**校级银奖**（队长），2026 年 8 月。参赛项目基于 [EvoMind](${evoMindUrl}) 开发。`
     },
     {
-      en: '**Municipal Second Prize** (Team Leader), [China Undergraduate Mathematical Contest in Modeling](https://www.mcm.edu.cn/), November 2025',
-      zh: '[全国大学生数学建模大赛](https://www.mcm.edu.cn/)，**市级二等奖**（队长），2025 年 11 月'
+      en: '**Second Prize, Shanghai Division** (Team Leader), [China Undergraduate Mathematical Contest in Modeling](https://www.mcm.edu.cn/), November 2025',
+      zh: '[全国大学生数学建模大赛](https://www.mcm.edu.cn/)，**上海市二等奖**（队长），2025 年 11 月'
     },
     {
       en: '**Outstanding Member**, Science and Technology Innovation Department, School of Software Engineering, 2025',
