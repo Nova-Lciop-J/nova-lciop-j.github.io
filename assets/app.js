@@ -41,7 +41,7 @@
     ['home', '', t('Homepage', '首页')],
     ['about', '👋', t('About Me', '关于我')],
     ['news', '🔥', t('News', '最新动态'), data.news.length],
-    ['publications', '📝', t('Publications', '论文'), data.papers.length],
+    ['publications', '📝', pubTitle(), data.papers.length],
     ['applications', '💻', t('Applications', '应用'), data.applications.length],
     ['services', '📖', t('Services', '服务经历'), data.services.length],
     ['awards', '🎖️', t('Awards', '荣誉奖励'), data.awards.length]
@@ -169,9 +169,7 @@
     return `<li><time datetime="${escape(entry.date)}">[${date}]</time> ${rich(entry)}</li>`;
   }
 
-  const pubTitle = () => data.papers.some(underReview)
-    ? t('Publications, Preprints & Submissions', '论文、预印本与在投稿件')
-    : t('Publications & Preprints', '论文与预印本');
+  const pubTitle = () => t('Publications', '论文');
   const serviceList = () => data.services.map(s => `<h3>${tr(s.title)}</h3>${list(s.items)}`).join('');
   function renderContent() {
     const body = {
@@ -188,7 +186,7 @@
     const visits = data.visitors;
     $('#content').innerHTML = sections().slice(1).map(([id, emoji, label]) =>
       `<section id="${id}" aria-labelledby="${id}-title">
-        <h2 id="${id}-title"><span aria-hidden="true">${emoji}</span> ${id === 'publications' ? pubTitle() : label}</h2>
+        <h2 id="${id}-title"><span aria-hidden="true">${emoji}</span> ${label}</h2>
         ${body[id]()}
       </section>`
     ).join('') + (visits?.image ? `<section id="visitors"><h2>👀 ${t('Visitors', '访客统计')}</h2>
