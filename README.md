@@ -30,7 +30,7 @@ python -m http.server 8269 --bind 127.0.0.1
 | --- | --- |
 | 身份、头像、联系方式 | 修改 `name`、`role`、`avatar` 和各平台链接。换照片时可直接替换 `assets/images/avatar.jpg`。空链接会隐藏。 |
 | 个人简介 | 修改 `about`、`research` 和简历中的 `education`。可用 `**强调**` 和 `[链接文字](https://example.com/)`。 |
-| 引用量 | `citations.total` 与 `citations.asOf` 来自本人提供的 Scholar 截图，需要手动更新。设为 `null` 可隐藏徽章。GitHub 星数可填写 `githubStars`。 |
+| 引用量 | `citations` 默认为 `null`，只显示 Google Scholar 链接。如需展示徽章，可填入含 `total` 和 `asOf` 的对象，分别表示引用总数和统计日期。 |
 | 动态 | 在 `news` 开头插入新记录，日期使用 `YYYY-MM`。 |
 | 论文 | 复制 `papers` 中的条目，使用唯一 `id`，补充 `tags`、年份、作者和资源链接。作者名与 `name.en` 一致时自动高亮。作者名后可加 `*` 或 `#` 标注共同一作、通讯作者。 |
 | 在投 | 加入 `review` 标签，在 `venue` 填写投稿会议或期刊。未定的期刊年份可省略。点击“在投”可单独查看，也可[直接打开在投列表](https://nova-lciop-j.github.io/?lang=zh&view=review#publications)。录用后移除 `review` 并补充 `conference`、`year` 和正式链接。 |
@@ -49,4 +49,4 @@ python -m http.server 8269 --bind 127.0.0.1
 - 头像由本人提供。个人链接包括 [GitHub](https://github.com/Nova-Lciop-J)、[Google Scholar](https://scholar.google.com/citations?user=_O7KRlAAAAAJ)、[OpenReview](https://openreview.net/profile?id=~Tianen_Shen1) 和 [DBLP](https://dblp.org/pid/429/0821.html)。
 - ARISE 和 SpikeGNN 配图由作者提供。其他论文配图取自 [WrapFlow 图 1](https://arxiv.org/html/2607.28035v1)、[SEER 图 3](https://arxiv.org/html/2602.00589v1) 与 [BITS 图 2](https://arxiv.org/html/2609.33303v1)。相关录用信息见[胡吉林老师主页](https://hujilin1229.github.io/)及 [SEER 代码仓库](https://github.com/decisionintelligence/SEER)。
 - 获奖情况来自本人提供的简历与日期，竞赛英文名称见[大赛章程](https://www.aicomp.cn/bylaws)。
-- 使用 Crimson Pro 拉丁字母可变字体，出自 Fontsource。字体许可见 [OFL.txt](assets/fonts/OFL.txt)。
+- 正文使用 Crimson Pro，导航栏使用 Outfit，均为 Fontsource 提供的可变字体。许可见 [Crimson Pro](assets/fonts/OFL.txt) 和 [Outfit](assets/fonts/Outfit-OFL.txt)。

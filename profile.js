@@ -1,5 +1,8 @@
 // 主页资料。文字可写成 { en: 'English', zh: '中文' }，两种语言通用时可直接写字符串。
 // 简介、动态和列表支持 [文字](网址) 链接及 **加粗**。留空的联系方式和栏目会自动隐藏。
+const honorsProgramUrl = 'https://zyxy.ecnu.edu.cn/_upload/article/files/d8/92/d2466e194eb8b76018d818081c73/bfe64429-bb66-4c8b-a2cd-9b216ddc4090.pdf';
+const evoMindUrl = 'https://www.ecnu.edu.cn/info/1094/73312.htm#:~:text=7.%20%E7%94%9F%E6%95%B0%2DEvoMind';
+
 const homepage = {
   name: { en: 'Tianen Shen', zh: '沈天恩' },
   role: { en: 'Undergraduate Student', zh: '本科生' },
@@ -16,13 +19,13 @@ const homepage = {
   linkedin: '',
   xiaohongshu: '',
   cv: '', // 有 PDF 时可填 'assets/cv.pdf'。留空时自动生成可打印的学术简历。
-  citations: { total: 5, asOf: '2026-12-13' }, // 来自本人提供的 Scholar 截图。设为 null 可隐藏。
+  citations: null, // 隐藏引用量徽章，保留 Google Scholar 链接。
   githubStars: null, // 可选，填入 GitHub Stars 数量
   visitors: null, // 可选，填入个人统计服务提供的 { image: '图片地址', url: '统计页地址' }
 
   about: {
-    en: 'I am an undergraduate student in the Computer Science Honors Program at the [School of Data Science and Engineering](https://dase.ecnu.edu.cn/), [East China Normal University](https://www.ecnu.edu.cn/) in Shanghai. Since 2024, I have served as class monitor and mental health representative for my cohort. At the [Decision Intelligence Lab](https://decisionintelligence.github.io/), I study irregular time series forecasting. [Prof. Jilin Hu](https://hujilin1229.github.io/) is my research advisor, and [Xiangfei Qiu](https://qiu69.github.io/), a PhD student in the lab, mentors me in my day-to-day research.',
-    zh: '我是沈天恩，[华东师范大学](https://www.ecnu.edu.cn/)[数据科学与工程学院](https://dase.ecnu.edu.cn/) 2024 级计算机拔尖班本科生，自 2024 年起担任班长兼心理委员。我在[决策智能实验室](https://decisionintelligence.github.io/)研究不规则时间序列预测。我的导师是[胡吉林](https://hujilin1229.github.io/)教授，[邱翔飞](https://qiu69.github.io/)学长指导我的日常科研工作。'
+    en: `I am an undergraduate student in the [Computer Science Honors Program](${honorsProgramUrl}) at the [School of Data Science and Engineering](https://dase.ecnu.edu.cn/), [East China Normal University](https://www.ecnu.edu.cn/) in Shanghai. Since 2024, I have served as class monitor and mental health representative for my cohort. At the [Decision Intelligence Lab](https://decisionintelligence.github.io/), I study irregular time series forecasting. [Prof. Jilin Hu](https://hujilin1229.github.io/) is my research advisor, and [Xiangfei Qiu](https://qiu69.github.io/), a PhD student in the lab, mentors me in my day-to-day research.`,
+    zh: `我是沈天恩，[华东师范大学](https://www.ecnu.edu.cn/)[数据科学与工程学院](https://dase.ecnu.edu.cn/) 2024 级[计算机拔尖班](${honorsProgramUrl})本科生，自 2024 年起担任班长兼心理委员。我在[决策智能实验室](https://decisionintelligence.github.io/)研究不规则时间序列预测。我的导师是[胡吉林](https://hujilin1229.github.io/)教授，[邱翔飞](https://qiu69.github.io/)学长指导我的日常科研工作。`
   },
   research: {
     en: 'My research focuses on **time series analysis** and **deep learning**. In medical records, for example, the time between two measurements can tell us something about a patient’s condition. In [WrapFlow](https://arxiv.org/abs/2607.28035), we model these gaps directly. I also work on robust forecasting with noisy or missing observations ([SEER](https://arxiv.org/abs/2602.00589)) and fair evaluation of forecasting methods ([BITS](https://arxiv.org/abs/2609.33303)).',
@@ -51,8 +54,8 @@ const homepage = {
       en: 'We released [BITS](https://arxiv.org/abs/2609.33303), a benchmark for evaluating irregular time series forecasting methods.',
       zh: '我们发布了不规则时间序列预测评测基准 [BITS](https://arxiv.org/abs/2609.33303) 的预印本。' },
     { date: '2026-08',
-      en: 'I led our team to a **University Silver Award** in the China International College Students’ Innovation Competition.',
-      zh: '我担任队长，带队获得中国国际大学生创新大赛**校级银奖**。' },
+      en: `I led our team to a **University Silver Award** in the China International College Students’ Innovation Competition with a project built on [EvoMind](${evoMindUrl}).`,
+      zh: `我带领团队基于 [EvoMind](${evoMindUrl}) 开发的项目在中国国际大学生创新大赛中获得**校级银奖**。` },
     { date: '2026-07',
       en: 'Our [WrapFlow preprint](https://arxiv.org/abs/2607.28035) is now on arXiv. It combines continuous-time tokenization with residual flow matching.',
       zh: '我们在 arXiv 发布了 [WrapFlow](https://arxiv.org/abs/2607.28035) 预印本，将连续时间编码与残差流匹配相结合。' },
@@ -179,8 +182,8 @@ const homepage = {
     { en: '**Outstanding Student Leader** for the 2025–2026 academic year, East China Normal University, November 2026',
       zh: '2025–2026 学年华东师范大学**“优秀学生干部”**，2026 年 11 月' },
     {
-      en: '**University Silver Award** (Team Leader), [China International College Students’ Innovation Competition](https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html), August 2026',
-      zh: '[中国国际大学生创新大赛](https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html)，**校级银奖**（队长），2026 年 8 月'
+      en: `**University Silver Award** (Team Leader), [China International College Students’ Innovation Competition](https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html), for a project built on [EvoMind](${evoMindUrl}), August 2026`,
+      zh: `[中国国际大学生创新大赛](https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html)，**校级银奖**（队长），2026 年 8 月。参赛项目基于 [EvoMind](${evoMindUrl}) 开发。`
     },
     {
       en: '**Municipal Second Prize** (Team Leader), [China Undergraduate Mathematical Contest in Modeling](https://www.mcm.edu.cn/), November 2025',

@@ -6,6 +6,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Outfit";
+  src: url("fonts/outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #121b29;
@@ -28,9 +35,14 @@
   --active-ink: #102537;
   --news: linear-gradient(#252525, #191919);
   --news-line: #403f42;
-  --nav: #f4f4f4;
-  --nav-ink: #68686b;
-  --nav-active: #28292d;
+  --nav: rgb(14 21 33 / 79%);
+  --nav-ink: #ebeff4;
+  --nav-active: #91cdff;
+  --nav-edge: rgb(255 255 255 / 19%);
+  --nav-sheen: rgb(255 255 255 / 7%);
+  --nav-shadow: inset 0 1px 1px rgb(255 255 255 / 14%), 0 3px 10px rgb(0 5 15 / 13%);
+  --nav-selection: rgb(255 255 255 / 15%);
+  --selection-shadow: inset 0 1px 1px rgb(255 255 255 / 30%), 0 1px 4px rgb(0 0 0 / 14%);
   --shadow: 0 1px 2px rgb(0 0 0 / 20%);
   --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
@@ -56,7 +68,14 @@
   --active-ink: #fff;
   --news: linear-gradient(#f9fafc, #f2f5f8);
   --news-line: #dce3e8;
-  --nav: #f5f6f8;
+  --nav: rgb(255 255 255 / 75%);
+  --nav-ink: #202c38;
+  --nav-active: #0952a0;
+  --nav-edge: rgb(23 46 70 / 12%);
+  --nav-sheen: rgb(255 255 255 / 50%);
+  --nav-shadow: inset 0 1px 1px #fff, inset 0 -1px 2px rgb(40 69 102 / 6%), 0 3px 9px rgb(21 36 55 / 6%);
+  --nav-selection: #e9f3ff;
+  --selection-shadow: inset 0 1px 1px #fff, 0 1px 4px rgb(20 36 53 / 10%);
   --shadow: 0 1px 2px rgb(15 45 65 / 6%);
 }
 * { box-sizing: border-box; }
@@ -157,52 +176,65 @@ strong, time { font-weight: 670; color: var(--strong); }
 }
 .icon { width: 16px; height: 16px; fill: currentColor; flex: none; font-family: var(--sans); font-weight: 700; }
 
-/* The reference page uses a light navigation strip even on its dark theme. */
+/* Floating navigation and independent controls. */
 #navigation {
   grid-area: nav;
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 5;
-  margin-inline: -20px;
-  padding: 0 20px;
-  min-height: 55px;
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--nav);
   color: var(--nav-ink);
-  font-size: 15px;
-  font-weight: 630;
-  line-height: 1.2;
+  font: 500 13px/1.2 "Outfit", var(--sans);
   white-space: nowrap;
-  box-shadow: var(--shadow);
 }
-#links, .switches { display: flex; align-items: center; gap: clamp(12px, 1.35vw, 18px); }
-#links { position: relative; isolation: isolate; }
+#links, #menu, .switches button {
+  background: linear-gradient(125deg, var(--nav-sheen), transparent 65%), var(--nav);
+  border: 1px solid var(--nav-edge);
+  border-radius: 100px;
+  box-shadow: var(--nav-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+#links, .switches { display: flex; align-items: center; }
+#links { position: relative; isolation: isolate; padding: 4px; }
 #links::before {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  left: -6px;
-  width: calc(var(--nav-width, 0px) + 12px);
-  height: 32px;
-  border-radius: 9px;
-  background: linear-gradient(115deg, #dbf3ff, #e0ecff);
-  box-shadow: inset 0 0 0 1px rgb(18 126 171 / 12%);
+  left: 0;
+  top: 4px;
+  width: var(--nav-width, 0px);
+  height: 36px;
+  border-radius: 100px;
+  background: var(--nav-selection);
+  box-shadow: var(--selection-shadow);
   transform: translateX(var(--nav-x, 0px));
   transition: transform .3s cubic-bezier(.2,.72,.25,1), width .3s ease;
 }
-#links a { padding: 15px 0; color: inherit; }
-#links a:hover, #language:hover, #menu:hover { color: var(--nav-active); }
-#links a[aria-current], #current-section { color: #065986; }
-.switches { margin-left: auto; gap: 10px; }
-#ocean-toggle { width: 26px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
-#ocean-toggle:hover { color: #065b8c; }
-#ocean-toggle svg { width: 18px; height: 18px; fill: currentColor; }
-#theme { border: 1px solid #dedfe2; border-radius: 20px; min-width: 40px; height: 25px; font-size: 13px; }
-#theme:hover { background: #fff; border-color: #b3bdc8; }
-#language { min-height: 40px; font-size: 14px; }
+#links a {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding-inline: clamp(10px, 5vw - 36px, 18px);
+  color: inherit;
+  border-radius: 100px;
+}
+#links a[aria-current], #current-section { color: var(--nav-active); font-weight: 600; }
+#links a:hover, .switches button:hover, #menu:hover { color: var(--nav-active); }
+.switches { margin-left: auto; gap: 8px; }
+.switches button {
+  min-width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.switches button:hover { border-color: var(--nav-active); }
+.switches svg { width: 18px; height: 18px; }
+#ocean-toggle svg { fill: currentColor; }
+#language { padding-inline: 11px; font-weight: 550; }
 #menu { display: none; }
 #current-section { font-size: 13px; }
 
@@ -355,10 +387,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; padding:
 .cv-links { margin-top: 5px; }
 .cv-sheet li { break-inside: avoid; }
 
+@media (min-width: 931px) {
+  #links a[href="#home"] { display: none; }
+}
 @media (min-width: 931px) and (max-width: 1040px) {
   .layout { column-gap: 35px; }
-  #navigation { font-size: 14px; gap: 13px; padding-inline: 14px; margin-inline: -13px; }
-  #links, .switches { gap: 9px; }
+  .switches { gap: 6px; }
   .figure { flex-basis: 150px; }
 }
 @media (max-width: 930px) {
@@ -367,28 +401,28 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; padding:
     grid-template-areas: "nav" "profile" "content";
     grid-template-columns: 100%;
     grid-template-rows: auto;
-    padding: 0 0 12px;
+    padding: 12px 0;
   }
-  #navigation { margin: 0 -12px; min-height: 50px; padding: 0 14px; gap: 12px; }
-  #menu { display: inline-flex; gap: 9px; align-items: center; min-height: 44px; }
+  #navigation { top: 10px; gap: 6px; }
+  #menu { display: inline-flex; gap: 7px; align-items: center; min-height: 40px; padding: 0 13px; }
+  #current-section:empty { display: none; }
   #menu span { font-size: 18px; }
   #links {
     display: none;
-    background: var(--nav);
+    border-radius: 22px;
     position: absolute;
     left: 0;
-    top: 100%;
+    top: calc(100% + 8px);
     right: 0;
     max-height: 72dvh;
     overflow-y: auto;
-    padding: 6px 12px 12px;
-    box-shadow: 0 10px 18px rgb(0 0 0 / 14%);
-    gap: 3px 15px;
+    padding: 8px;
+    gap: 4px 8px;
     grid-template-columns: 1fr 1fr;
   }
-  #links a { padding: 12px 8px; }
+  #links a { padding: 0 12px; height: 40px; }
   #links::before { display: none; }
-  #links a[aria-current] { background: #dbf1ff; border-radius: 8px; }
+  #links a[aria-current] { background: var(--nav-selection); box-shadow: var(--selection-shadow); }
   #navigation.expanded #links { display: grid; }
   #profile { position: static; overflow: visible; max-height: none; padding: 28px 0 0; }
   .portrait { margin-bottom: 10px; }
@@ -407,7 +441,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; padding:
 }
 @media (max-width: 560px) {
   .layout { width: calc(100% - 36px); }
-  #navigation { margin-inline: -18px; padding-inline: 18px; }
+  .switches { gap: 5px; }
+  #menu { min-width: 0; }
+  #current-section { text-overflow: ellipsis; overflow: hidden; }
   .role, .school { display: block; }
   .role::after { content: ""; }
   .contacts { margin: 15px auto 0; max-width: 370px; }

@@ -96,7 +96,10 @@
     const title = dark ? t('Use light theme', '切换到浅色') : t('Use dark theme', '切换到深色');
     button.setAttribute('aria-label', title);
     button.title = title;
-    button.textContent = dark ? '☀️' : '🌙';
+    const symbol = dark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>'
+      : '<path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/>';
+    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${symbol}</svg>`;
   }
 
   let crossfade;
@@ -123,13 +126,18 @@
 
   function renderNav() {
     const nav = $('#navigation');
+    const shortLabels = {
+      about: t('About', '关于我'),
+      publications: t('Research', '论文'),
+      applications: t('Projects', '项目')
+    };
     nav.setAttribute('aria-label', t('Main navigation', '主导航'));
     nav.innerHTML = `
       <button type="button" id="menu" aria-controls="links" aria-expanded="false">
         <span aria-hidden="true">☰</span> ${t('Menu', '导航')}<small id="current-section" aria-hidden="true"></small>
       </button>
       <div id="links">
-        ${sections().map(([id, , label]) => `<a href="#${id}">${label}</a>`).join('')}
+        ${sections().map(([id, , label]) => `<a href="#${id}">${shortLabels[id] || label}</a>`).join('')}
       </div>
       <div class="switches">
         <button id="theme" type="button"></button>
@@ -488,6 +496,8 @@
         if (Math.abs(top - anchor) < 2 || (maxScroll - scrollY < 2 && top >= 48)) active = target;
       }
     }
+    // The desktop pill starts with About. The mobile menu also includes Home.
+    if (!mobile.matches && active === links[0]) active = links[1];
     const previous = $('#links [aria-current]');
     if (previous !== active) {
       previous?.removeAttribute('aria-current');
@@ -512,7 +522,7 @@
     updateNav();
   }
   function switchLanguage() {
-    const active = $('#links [aria-current]').hash;
+    const active = scrollY <= 8 ? '#home' : $('#links [aria-current]').hash;
     const top = $(active).getBoundingClientRect().top;
     const newsScroll = $('.news-window')?.scrollTop;
     const paperScroll = $('.papers')?.scrollTop;
