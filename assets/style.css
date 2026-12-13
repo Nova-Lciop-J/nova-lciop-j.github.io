@@ -107,7 +107,7 @@ strong, time { font-weight: 670; color: var(--strong); }
   overflow: auto;
 }
 .portrait { display: block; width: fit-content; margin: 0 auto 18px; border-radius: 50%; }
-.portrait img { border-radius: 50%; object-fit: cover; }
+.portrait img { border-radius: 50%; object-fit: cover; object-position: center top; background: #fff; padding-inline: 9%; }
 .identity h1 { margin-bottom: 19px; }
 .role { font-size: 18px; font-weight: 530; }
 .school { color: var(--ink); white-space: nowrap; font-size: 16px; }
