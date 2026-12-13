@@ -8,6 +8,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const allowMotion = () => !root.hasAttribute('data-motion-paused') && !reducedMotion.matches;
   const ocean = $('#ocean');
+  const readingProgress = $('#reading-progress');
   const params = new URLSearchParams(location.search);
   let lang = params.get('lang') === 'zh' ? 'zh' : 'en';
   const t = (en, zh) => lang === 'zh' ? zh : en;
@@ -467,7 +468,13 @@
   function updateNav() {
     navFrame = 0;
     const links = [...document.querySelectorAll('#links a')];
-    const maxScroll = Math.max(0, root.scrollHeight - innerHeight);
+    const maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
+    const progress = maxScroll ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
+    readingProgress.style.transform = `scaleX(${progress})`;
+    const percent = String(Math.round(progress * 100));
+    if (readingProgress.getAttribute('aria-valuenow') !== percent) {
+      readingProgress.setAttribute('aria-valuenow', percent);
+    }
     const publications = $('#publications');
     if (publications) {
       // Use the real heading position, which varies with screen size and language.
@@ -515,6 +522,7 @@
     root.lang = t('en', 'zh-CN');
     document.title = local(data.name) + ' | ' + local(data.university);
     $('.skip').textContent = t('Skip to content', '跳至正文');
+    readingProgress.setAttribute('aria-label', t('Reading progress', '阅读进度'));
     renderProfile();
     renderNav();
     renderContent();
@@ -568,6 +576,7 @@
   window.addEventListener('resize', scheduleNav);
   window.addEventListener('scroll', scheduleNav, {passive:true});
   render();
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleNav).observe($('.layout'));
   document.fonts?.ready.then(scheduleNav);
   window.addEventListener('load', () => {
     const target = document.getElementById(location.hash.slice(1));

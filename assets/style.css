@@ -122,6 +122,20 @@ li + li { margin-top: 9px; }
 strong, time { font-weight: 670; color: var(--strong); }
 .skip { position: fixed; z-index: 30; left: 1rem; top: -8rem; background: var(--panel); padding: 6px 16px; }
 .skip:focus { top: 8px; }
+#reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 10;
+  pointer-events: none;
+  background: #c4dfef;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+html[data-theme="light"] #reading-progress { background: var(--accent); }
+@media (forced-colors: active) {
+  #reading-progress { background: Highlight; }
+}
 .layout {
   margin: 0 auto;
   width: min(960px, calc(100% - 84px));
@@ -579,6 +593,7 @@ html[data-motion-paused] *::after { transition: none !important; }
   #ocean { display: none; }
 }
 @media print {
+  #reading-progress { display: none; }
   :root, :root[data-theme] {
     color-scheme: light;
     --bg: #fff; --ink: #202733; --muted: #404b5e;
