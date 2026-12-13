@@ -287,24 +287,12 @@
     frame = requestAnimationFrame(tick);
   }
 
-  const control = document.createElement('button');
-  control.type = 'button';
-  control.id = 'ocean-toggle';
   function releaseMouse() { mouse.x = mouse.y = -1000; }
   function sync() {
     cancelAnimationFrame(frame);
     frame = 0;
     releaseMouse();
     root.toggleAttribute('data-motion-paused', paused);
-    const zh = root.lang.startsWith('zh');
-    const label = paused
-      ? (zh ? '播放背景动画' : 'Play background animation')
-      : (zh ? '暂停背景动画' : 'Pause background animation');
-    control.title = label;
-    control.setAttribute('aria-label', label);
-    const path = paused ? 'M6 4L20 12L6 20Z' : 'M5 5H9V19H5ZM15 5H19V19H15Z';
-    control.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
-    if (!control.isConnected) document.querySelector('.switches')?.prepend(control);
     if (paused) ripples.length = 0;
     if (document.hidden || hidden.matches || document.querySelector('dialog[open]')) return;
     draw();
@@ -312,7 +300,10 @@
     if (!paused) frame = requestAnimationFrame(tick);
   }
 
-  control.addEventListener('click', () => {
+  document.addEventListener('keydown', e => {
+    if (!e.shiftKey || e.key.toLowerCase() !== 'p' || e.ctrlKey || e.altKey || e.metaKey ||
+        e.repeat || e.isComposing || e.defaultPrevented || e.target.isContentEditable ||
+        e.target.closest('input, textarea, select, dialog')) return;
     paused = !paused;
     try { localStorage.setItem('ocean-paused', String(paused)); } catch {}
     sync();
@@ -342,7 +333,7 @@
     if (records.some(r => r.attributeName === 'data-theme')) palette();
     sync();
   });
-  changes.observe(root, {attributes:true, attributeFilter:['data-theme', 'lang']});
+  changes.observe(root, {attributes:true, attributeFilter:['data-theme']});
   changes.observe(document.querySelector('#detail'), {attributes:true, attributeFilter:['open']});
   palette();
   resize();

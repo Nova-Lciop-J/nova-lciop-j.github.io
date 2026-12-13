@@ -233,7 +233,6 @@ strong, time { font-weight: 670; color: var(--strong); }
 }
 .switches button:hover { border-color: var(--nav-active); }
 .switches svg { width: 18px; height: 18px; }
-#ocean-toggle svg { fill: currentColor; }
 #language { padding-inline: 11px; font-weight: 550; }
 #menu { display: none; }
 #current-section { font-size: 13px; }
@@ -577,7 +576,7 @@ html[data-motion-paused] *::after { transition: none !important; }
 }
 @page { size: A4; margin: 14mm 16mm; }
 @media print, (forced-colors: active) {
-  #ocean, #ocean-toggle { display: none; }
+  #ocean { display: none; }
 }
 @media print {
   :root, :root[data-theme] {
