@@ -8,7 +8,7 @@ const homepage = {
   role: { en: 'Undergraduate Student', zh: '本科生' },
   university: { en: 'East China Normal University', zh: '华东师范大学' },
   universityUrl: 'https://www.ecnu.edu.cn/',
-  avatar: 'assets/images/avatar.jpg?v=2',
+  avatar: 'assets/images/avatar.jpg?v=3',
   email: 'teshen@stu.ecnu.edu.cn',
   wechat: '',
   scholar: 'https://scholar.google.com/citations?user=_O7KRlAAAAAJ',
