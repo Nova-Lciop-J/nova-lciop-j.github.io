@@ -78,14 +78,13 @@ const homepage = {
     irregular: { en: 'Irregular Time Series', zh: '不规则时间序列' },
     robust: { en: 'Robustness', zh: '鲁棒性' },
     preprint: { en: 'Preprint', zh: '预印本' },
-    review: { en: 'Under Review', zh: '在投' },
     'ccf-a': 'CCF-A',
     spotlight: 'Spotlight',
     oral: 'Oral',
     'best-paper': { en: 'Best Paper', zh: '最佳论文' }
   },
   // 作者以英文逗号分隔。* 代表共同一作，# 代表通讯作者。
-  // 在投论文使用 review 标签，不生成已发表引用。期刊稿件未确定发表年份时可省略 year。
+  // 仅收录已录用论文和公开的 arXiv 预印本。预印本用 preprint 标签，venue 填 arXiv。
   // 有 arxiv 编号即可自动生成摘要和 PDF 链接，也可用 url、pdf、code、blog、bibtex 单独指定。
   papers: [
     {
@@ -95,36 +94,6 @@ const homepage = {
       year: 2027, venue: 'AAAI', conference: 'AAAI Conference on Artificial Intelligence',
       tags: ['first', 'forecasting', 'irregular', 'ccf-a'],
       arxiv: '2607.28035', image: 'assets/images/wrapflow.png'
-    },
-    {
-      id: 'arise', name: 'ARISE',
-      title: 'ARISE: Retrieval-Augmented Forecasting for Irregular Time Series',
-      authors: 'Tianen Shen, Hanyin Cheng, Linfeng Wang, Xiangfei Qiu, Xingjian Wu, Chenjuan Guo, Jilin Hu',
-      year: 2027, venue: 'ICLR',
-      image: 'assets/images/arise.png', thumbnail: 'assets/images/arise-thumb.png',
-      imageAlt: {
-        en: 'ARISE builds a retrieval memory from dynamic training windows, then retrieves and fuses historical examples to forecast future values.',
-        zh: 'ARISE 离线构建动态窗口和检索记忆库，在线检索并融合历史样本，预测未来时间序列。'
-      },
-      tags: ['first', 'forecasting', 'irregular', 'review']
-    },
-    {
-      id: 'spikegnn', name: 'SpikeGNN',
-      title: {
-        en: 'SpikeGNN: Spiking Graph Network for Irregular Multivariate Time-Series Forecasting',
-        zh: 'SpikeGNN：面向不规则多变量时间序列预测的脉冲图网络'
-      },
-      authors: {
-        en: 'Xiangfei Qiu, Tianen Shen, Jintao Yang, Xingjian Wu, Bin Yang, Jilin Hu',
-        zh: '邱翔飞, 沈天恩, 杨锦涛, 吴行健, 杨彬, 胡吉林'
-      },
-      venue: { en: 'Chinese Journal of Computers', zh: '《计算机学报》' },
-      image: 'assets/images/spikegnn.png', thumbnail: 'assets/images/spikegnn-thumb.png',
-      imageAlt: {
-        en: 'SpikeGNN combines time-aware event representations, sparse channel graph learning, spiking graph state encoding and trend-residual decoding.',
-        zh: 'SpikeGNN 架构包括时间感知事件表征、稀疏通道图学习、时间感知脉冲图状态编码和查询感知趋势残差解码四个模块。'
-      },
-      tags: ['forecasting', 'irregular', 'review']
     },
     {
       id: 'seer', name: 'SEER',
