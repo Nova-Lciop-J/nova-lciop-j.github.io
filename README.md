@@ -47,6 +47,6 @@ python -m http.server 8269 --bind 127.0.0.1
 
 - 版式与交互参考[邱翔飞的主页](https://qiu69.github.io/)，使用独立的静态 HTML、CSS 和 JavaScript 实现。
 - 头像由本人提供。个人链接包括 [GitHub](https://github.com/Nova-Lciop-J)、[Google Scholar](https://scholar.google.com/citations?user=_O7KRlAAAAAJ)、[OpenReview](https://openreview.net/profile?id=~Tianen_Shen1) 和 [DBLP](https://dblp.org/pid/429/0821.html)。
-- 论文配图取自 [WrapFlow 图 1](https://arxiv.org/html/2607.28035v1)、[SEER 图 3](https://arxiv.org/html/2602.00589v1) 与 [BITS 图 2](https://arxiv.org/html/2609.33303v1)。相关录用信息见[胡吉林老师主页](https://hujilin1229.github.io/)及 [SEER 代码仓库](https://github.com/decisionintelligence/SEER)。
+- 论文配图取自 [ARISE 图 2](https://openreview.net/forum?id=ebI50xHToH)、[WrapFlow 图 1](https://arxiv.org/html/2607.28035v1)、[SEER 图 3](https://arxiv.org/html/2602.00589v1) 与 [BITS 图 2](https://arxiv.org/html/2609.33303v1)。相关录用信息见[胡吉林老师主页](https://hujilin1229.github.io/)及 [SEER 代码仓库](https://github.com/decisionintelligence/SEER)。
 - 获奖情况来自本人提供的简历与日期，竞赛英文名称见[大赛章程](https://www.aicomp.cn/bylaws)。
 - 正文使用 Crimson Pro，导航栏使用 Outfit，均为 Fontsource 提供的可变字体。许可见 [Crimson Pro](assets/fonts/OFL.txt) 和 [Outfit](assets/fonts/Outfit-OFL.txt)。

@@ -2,6 +2,8 @@
 // 简介、动态和列表支持 [文字](网址) 链接及 **加粗**。留空的联系方式和栏目会自动隐藏。
 const honorsProgramUrl = 'https://zyxy.ecnu.edu.cn/_upload/article/files/d8/92/d2466e194eb8b76018d818081c73/bfe64429-bb66-4c8b-a2cd-9b216ddc4090.pdf';
 const evoMindUrl = 'https://www.ecnu.edu.cn/info/1094/73312.htm#:~:text=7.%20%E7%94%9F%E6%95%B0%2DEvoMind';
+const ariseId = 'ebI50xHToH';
+const ariseUrl = `https://openreview.net/forum?id=${ariseId}`;
 
 const homepage = {
   name: { en: 'Tianen Shen', zh: '沈天恩' },
@@ -28,8 +30,8 @@ const homepage = {
     zh: `我是沈天恩，[华东师范大学](https://www.ecnu.edu.cn/)[数据科学与工程学院](https://dase.ecnu.edu.cn/) 2024 级[计算机拔尖班](${honorsProgramUrl})本科生，自 2024 年起担任班长兼心理委员。我在[决策智能实验室](https://decisionintelligence.github.io/)研究不规则时间序列预测。我的导师是[胡吉林](https://hujilin1229.github.io/)教授，[邱翔飞](https://qiu69.github.io/)学长指导我的日常科研工作。`
   },
   research: {
-    en: 'My research focuses on **time series analysis** and **deep learning**. In medical records, for example, the time between two measurements can tell us something about a patient’s condition. In [WrapFlow](https://arxiv.org/abs/2607.28035), we model these gaps directly. I also work on robust forecasting with noisy or missing observations ([SEER](https://arxiv.org/abs/2602.00589)) and fair evaluation of forecasting methods ([BITS](https://arxiv.org/abs/2609.33303)).',
-    zh: '我的研究方向是**时间序列分析**与**深度学习**。以医疗记录为例，两次测量之间的时间间隔本身就可能反映患者的状况。在 [WrapFlow](https://arxiv.org/abs/2607.28035) 中，我们将这类间隔直接纳入连续时间模型。我也研究如何在数据缺失或含有噪声时做出稳健预测（[SEER](https://arxiv.org/abs/2602.00589)），以及如何公平地评估不同的预测方法（[BITS](https://arxiv.org/abs/2609.33303)）。'
+    en: `My research focuses on **time series analysis** and **deep learning**. In medical records, for example, the time between two measurements can tell us something about a patient’s condition. In [WrapFlow](https://arxiv.org/abs/2607.28035), we model these gaps directly. In [ARISE](${ariseUrl}), we retrieve similar patterns from past observations and use what happened next to guide our forecasts. I also work on robust forecasting with noisy or missing observations ([SEER](https://arxiv.org/abs/2602.00589)) and fair evaluation of forecasting methods ([BITS](https://arxiv.org/abs/2609.33303)).`,
+    zh: `我的研究方向是**时间序列分析**与**深度学习**。以医疗记录为例，两次测量之间的时间间隔本身就可能反映患者的状况。在 [WrapFlow](https://arxiv.org/abs/2607.28035) 中，我们将这类间隔直接纳入连续时间模型。在 [ARISE](${ariseUrl}) 中，我们检索与当前观测相似的历史片段，利用这些片段之后的观测值辅助预测。我也研究如何在数据缺失或含有噪声时做出稳健预测（[SEER](https://arxiv.org/abs/2602.00589)），以及如何公平地评估不同的预测方法（[BITS](https://arxiv.org/abs/2609.33303)）。`
   },
   education: {
     en: '**East China Normal University**, Shanghai, 2024–present. Computer Science Honors Program, School of Data Science and Engineering. Advised by [Prof. Jilin Hu](https://hujilin1229.github.io/) and mentored by [Xiangfei Qiu](https://qiu69.github.io/).',
@@ -38,6 +40,9 @@ const homepage = {
 
   // 日期格式为 YYYY-MM，按希望展示的顺序填写。
   news: [
+    { date: '2026-12',
+      en: `Our paper [ARISE](${ariseUrl}) on retrieval-augmented forecasting for irregular time series was accepted at **ICLR 2027**.`,
+      zh: `我们关于不规则时间序列检索增强预测的论文 [ARISE](${ariseUrl}) 被 **ICLR 2027** 录用。` },
     { date: '2026-12',
       en: 'Competing solo, I won a **National First Prize** in the Algorithm Innovation Track of the [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/) (AIC).',
       zh: '我单人成队，独立完成参赛作品，获得[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛）**国家级一等奖**。' },
@@ -87,6 +92,19 @@ const homepage = {
   // 仅收录已录用论文和公开的 arXiv 预印本。预印本用 preprint 标签，venue 填 arXiv。
   // 有 arxiv 编号即可自动生成摘要和 PDF 链接，也可用 url、pdf、code、blog、bibtex 单独指定。
   papers: [
+    {
+      id: 'arise', name: 'ARISE',
+      title: 'ARISE: Retrieval-Augmented Forecasting for Irregular Time Series',
+      authors: 'Tianen Shen, Hanyin Cheng, Linfeng Wang, Xiangfei Qiu, Xingjian Wu, Chenjuan Guo, Jilin Hu',
+      year: 2027, venue: 'ICLR', conference: 'International Conference on Learning Representations',
+      tags: ['first', 'forecasting', 'irregular', 'ccf-a'],
+      url: ariseUrl, openreview: ariseUrl, pdf: `https://openreview.net/pdf?id=${ariseId}`,
+      image: 'assets/images/arise.png', thumbnail: 'assets/images/arise-thumb.png',
+      imageAlt: {
+        en: 'ARISE stores historical windows and their subsequent observations in a memory, then retrieves similar windows to guide forecasts.',
+        zh: 'ARISE 将历史窗口及其后续观测存入检索库，预测时检索相似窗口并融合相关信息。'
+      }
+    },
     {
       id: 'wrapflow', name: 'WrapFlow',
       title: 'Enhancing Irregular Time Series Forecasting with Continuous-Time Modeling Framework',
