@@ -2,6 +2,7 @@
 // 简介、动态和列表支持 [文字](网址) 链接及 **加粗**。留空的联系方式和栏目会自动隐藏。
 const honorsProgramUrl = 'https://zyxy.ecnu.edu.cn/_upload/article/files/d8/92/d2466e194eb8b76018d818081c73/bfe64429-bb66-4c8b-a2cd-9b216ddc4090.pdf';
 const evoMindUrl = 'https://www.ecnu.edu.cn/info/1094/73312.htm#:~:text=7.%20%E7%94%9F%E6%95%B0%2DEvoMind';
+const questionsShortlistUrl = 'https://mp.weixin.qq.com/s/xl9DVXtfu2HY3h18vHE2ew';
 
 const homepage = {
   name: { en: 'Tianen Shen', zh: '沈天恩' },
@@ -38,6 +39,9 @@ const homepage = {
 
   // 日期格式为 YYYY-MM，按希望展示的顺序填写。
   news: [
+    { date: '2026-12',
+      en: `My question on causal sparse attention with perfect-square lags and local windows was **shortlisted** for the Independent Exploration track of the Chinese Ministry of Education’s [5th “Questions and Conjectures” program](${questionsShortlistUrl}) (Computer Science, No. 43).`,
+      zh: `我提出的研究问题**入围**[教育部第五届“提问与猜想”活动](${questionsShortlistUrl})自主探索板块（计算机科学，第 43 项）。能否结合完全平方数滞后与局部窗口，让因果稀疏注意力以更低的计算开销保留长程检索与语言建模能力？` },
     { date: '2026-12',
       en: 'Competing solo, I won a **National First Prize** in the Algorithm Innovation Track of the [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/) (AIC).',
       zh: '我单人成队，独立完成参赛作品，获得[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛）**国家级一等奖**。' },
@@ -139,6 +143,10 @@ const homepage = {
     // { title: { en: 'Teaching', zh: '教学经历' }, items: [{ en: '...', zh: '...' }] },
   ],
   awards: [
+    {
+      en: `**Shortlisted** for a question on causal sparse attention, [5th “Questions and Conjectures” program](${questionsShortlistUrl}), Ministry of Education of China, Independent Exploration track (No. 43), December 2026`,
+      zh: `[教育部第五届“提问与猜想”活动](${questionsShortlistUrl})自主探索板块，**入围**（计算机科学，第 43 项，因果稀疏注意力），2026 年 12 月`
+    },
     {
       en: '**National First Prize** (Solo Entry), [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/), Algorithm Innovation Track, December 2026',
       zh: '[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛），**国家级一等奖**（单人成队，独立完成），2026 年 12 月'
