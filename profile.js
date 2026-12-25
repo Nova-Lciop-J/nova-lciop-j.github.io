@@ -71,7 +71,10 @@ const homepage = {
       zh: '我担任队长，带队获得全国大学生数学建模大赛**上海市二等奖**。' },
     { date: '2025-10',
       en: 'I began researching **time series** at [East China Normal University’s Decision Intelligence Lab](https://decisionintelligence.github.io/), with [Prof. Jilin Hu](https://hujilin1229.github.io/) as my advisor and [Xiangfei Qiu](https://qiu69.github.io/) as my mentor.',
-      zh: '在导师[胡吉林](https://hujilin1229.github.io/)教授的指导和[邱翔飞](https://qiu69.github.io/)学长的带领下，我开始在[华东师范大学决策智能实验室](https://decisionintelligence.github.io/)研究**时间序列**。' }
+      zh: '在导师[胡吉林](https://hujilin1229.github.io/)教授的指导和[邱翔飞](https://qiu69.github.io/)学长的带领下，我开始在[华东师范大学决策智能实验室](https://decisionintelligence.github.io/)研究**时间序列**。' },
+    { date: '2025-06',
+      en: 'As part of ECNU’s **2025 Academic Excellence Program**, I worked on path planning and obstacle avoidance for mobile robots using Piecewise-PGWO.',
+      zh: '我参与了华东师范大学**2025 年度卓越学术培育项目**，研究如何用 Piecewise-PGWO 为移动机器人规划路径、避开障碍物。' }
   ],
 
   // 标签按这个顺序显示，网页只展示有论文的标签。first 表示第一作者或共同一作。
@@ -127,6 +130,10 @@ const homepage = {
     {
       en: '[BITS](https://anonymous.4open.science/r/BITS-8F2E/) — Evaluation code for comparing forecasting methods on irregularly sampled data.',
       zh: '[BITS](https://anonymous.4open.science/r/BITS-8F2E/) ｜ 用于比较不规则采样数据预测方法的评测代码。'
+    },
+    {
+      en: '**Robot Motion Planning Software Using Piecewise-PGWO in the PAD Control Framework** (June 2025) — ECNU’s 2025 Academic Excellence Program. **Completed at the municipal level.**',
+      zh: '**PAD控制框架下基于Piecewise-PGWO的机器人运动规划软件**（2025 年 6 月）｜华东师范大学 2025 年度卓越学术培育项目，**市级结项**。'
     }
   ],
   services: [
