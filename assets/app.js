@@ -65,7 +65,7 @@
 
   function renderProfile() {
     const contacts = [
-      ['email', data.email, data.email && 'mailto:' + data.email],
+      ['email', 'Email', data.email ? '#email' : ''],
       ['wechat', 'WeChat', data.wechat ? '#wechat' : ''],
       ['scholar', 'Google Scholar', data.scholar],
       ['dblp', 'DBLP', data.dblp],
@@ -367,6 +367,7 @@
   }
 
   function showDialog(action, paper) {
+    const isContact = action === 'email' || action === 'wechat';
     let heading, body;
     if (action === 'figure') {
       heading = tr(paper.name);
@@ -383,15 +384,18 @@
     } else if (action === 'cv') {
       heading = t('Curriculum Vitae', '学术简历');
       body = `<button type="button" id="print" class="action">${t('Print / Save PDF','打印 / 保存 PDF')}</button>${cvContent()}`;
-    } else if (action === 'wechat') {
-      heading = t('WeChat ID', '微信号');
+    } else if (isContact) {
+      const email = action === 'email';
+      heading = email ? t('Email Address', '邮箱地址') : t('WeChat ID', '微信号');
+      const copyLabel = email ? t('Copy Email', '复制邮箱') : t('Copy ID', '复制微信号');
       body = `<div class="dialog-controls">
-        <span data-copy-source>${tr(data.wechat)}</span>
-        <button class="action" type="button" id="copy">${t('Copy ID', '复制微信号')}</button>
+        <span data-copy-source>${tr(data[action])}</span>
+        <button class="action" type="button" id="copy">${copyLabel}</button>
       </div>
       <p id="copy-status" role="status"></p>`;
     } else return;
     dialog.className = action + '-dialog';
+    if (isContact) dialog.classList.add('contact-dialog');
     dialog.innerHTML = `<div class="dialog-bar"><h2 id="dialog-title">${heading}</h2>
       <button type="button" class="close" autofocus aria-label="${t('Close', '关闭')}">×</button></div>${body}`;
     dialog.showModal();

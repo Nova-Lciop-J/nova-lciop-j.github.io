@@ -389,13 +389,14 @@ dialog::backdrop { background: rgb(8 12 22 / 72%); }
 .close { font-size: 27px; line-height: 1; width: 32px; height: 32px; border-radius: 50%; background: var(--panel); }
 .close:hover { color: var(--accent); }
 .wechat-dialog { width: min(360px, 92vw); }
-.wechat-dialog .dialog-controls { justify-content: space-between; }
-.wechat-dialog [data-copy-source] {
+.email-dialog { width: min(420px, 92vw); }
+.contact-dialog .dialog-controls { justify-content: space-between; }
+.contact-dialog [data-copy-source] {
   color: var(--strong); font: 500 20px/1.4 var(--sans);
   user-select: all; overflow-wrap: anywhere;
 }
-.wechat-dialog .action { min-height: 40px; padding: 8px 14px; font-size: 14px; }
-.wechat-dialog #copy-status:not(:empty) { margin-top: 10px; color: var(--accent); font-size: 14px; }
+.contact-dialog .action { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+.contact-dialog #copy-status:not(:empty) { margin-top: 10px; color: var(--accent); font-size: 14px; }
 .figure-dialog { width: min(1150px, 95vw); }
 .figure-caption { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .figure-caption p { flex: 1 1 320px; }
@@ -470,7 +471,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; padding:
   .contacts { margin: 15px auto 0; max-width: 370px; }
   .portrait img { width: 98px; height: 98px; }
   .contact { padding-inline: 9px; }
-  .contacts .email { flex-basis: 100%; max-width: 100%; justify-content: center; }
+  .email-dialog .action { width: 100%; }
   .contact .icon { width: 15px; height: 15px; }
   h2 { font-size: 23px; }
   .news-window ul { padding: 14px 15px 14px 30px; }
