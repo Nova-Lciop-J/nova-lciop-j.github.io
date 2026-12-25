@@ -11,7 +11,7 @@ const homepage = {
   universityUrl: 'https://www.ecnu.edu.cn/',
   avatar: 'assets/images/avatar.jpg?v=4',
   email: 'teshen@stu.ecnu.edu.cn',
-  wechat: '',
+  wechat: 'h93950608',
   scholar: 'https://scholar.google.com/citations?user=_O7KRlAAAAAJ',
   openreview: 'https://openreview.net/profile?id=~Tianen_Shen1',
   dblp: 'https://dblp.org/pid/429/0821.html',
