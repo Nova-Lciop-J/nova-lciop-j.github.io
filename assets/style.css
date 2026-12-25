@@ -612,7 +612,7 @@ html[data-motion-paused] *::after { transition: none !important; }
   body:has(.cv-dialog[open]) .layout, #navigation, .skip, .dialog-bar, #print, .filters, .paper-actions, .paper-topics, footer { display: none; }
   #detail.cv-dialog[open] { position: static; margin: 0; width: 100%; max-width: none; max-height: none; overflow: visible; border: 0; box-shadow: none; padding: 0; }
   dialog::backdrop { background: transparent; }
-  .cv-sheet { font-size: 10.6pt; line-height: 1.27; margin: 0; }
+  .cv-sheet { font-size: 10.6pt; line-height: 1.22; margin: 0; }
   html[lang="zh-CN"] .cv-sheet { font-size: 10.5pt; line-height: 1.45; }
   .cv-sheet h1 { font-size: 20pt; }
   .cv-sheet h2, html[lang="zh-CN"] .cv-sheet h2 { font-size: 14pt; margin: 10px 0 5px; }

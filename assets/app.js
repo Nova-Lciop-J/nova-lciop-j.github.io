@@ -44,7 +44,7 @@
     ['about', '👋', t('About Me', '关于我')],
     ['news', '🔥', t('News', '最新动态'), data.news.length],
     ['publications', '📝', pubTitle(), data.papers.length],
-    ['applications', '💻', t('Applications', '应用'), data.applications.length],
+    ['applications', '💻', t('Projects', '项目'), data.applications.length],
     ['services', '📖', t('Services', '服务经历'), data.services.length],
     ['awards', '🎖️', t('Awards', '荣誉奖励'), data.awards.length]
   ].filter(s => s[3] !== 0);
@@ -131,8 +131,7 @@
     const nav = $('#navigation');
     const shortLabels = {
       about: t('About', '关于我'),
-      publications: t('Research', '论文'),
-      applications: t('Applications', '项目')
+      publications: t('Research', '论文')
     };
     nav.setAttribute('aria-label', t('Main navigation', '主导航'));
     nav.innerHTML = `
@@ -167,7 +166,9 @@
   function newsEntry(entry) {
     const [year, month] = entry.date.split('-');
     const months = 'Jan. Feb. Mar. Apr. May Jun. Jul. Aug. Sep. Oct. Nov. Dec.'.split(' ');
-    const date = t(months[+month-1] + ' ' + year, year + ' 年 ' + Number(month) + ' 月');
+    const date = month
+      ? t(months[+month-1] + ' ' + year, year + ' 年 ' + Number(month) + ' 月')
+      : t(year, year + ' 年');
     return `<li><time datetime="${escape(entry.date)}">[${date}]</time> ${rich(entry)}</li>`;
   }
 

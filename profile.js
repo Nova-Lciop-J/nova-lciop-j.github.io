@@ -37,7 +37,7 @@ const homepage = {
     zh: '**华东师范大学**，数据科学与工程学院，计算机拔尖班，2024 年至今。导师为[胡吉林](https://hujilin1229.github.io/)教授，[邱翔飞](https://qiu69.github.io/)学长指导日常科研工作。'
   },
 
-  // 日期格式为 YYYY-MM，按希望展示的顺序填写。
+  // 日期格式为 YYYY-MM 或 YYYY，按希望展示的顺序填写。
   news: [
     { date: '2026-12',
       en: `My question on causal sparse attention with perfect-square lags and local windows was **shortlisted** for the Independent Exploration track of the Chinese Ministry of Education’s [5th “Questions and Conjectures” program](${questionsShortlistUrl}) (Computer Science, No. 43).`,
@@ -66,6 +66,9 @@ const homepage = {
     { date: '2026-05',
       en: 'Our paper [SEER](https://arxiv.org/abs/2602.00589) on robust time series forecasting was accepted at **ICML 2026**.',
       zh: '我们关于鲁棒时间序列预测的论文 [SEER](https://arxiv.org/abs/2602.00589) 被 **ICML 2026** 录用。' },
+    { date: '2026',
+      en: '**CTFlow** was one of 27 projects selected university-wide for the advanced track of ECNU’s Academic Excellence Program for Future Leaders. The project received **CNY 15,000** in funding.',
+      zh: '**CTFlow** 获批华东师范大学未来领军英才卓越学术计划进阶项目，获得 **15,000 元**项目经费。全校仅 27 个项目入选。' },
     { date: '2025-11',
       en: 'I led our team to **Second Prize** in the Shanghai Division of the China Undergraduate Mathematical Contest in Modeling.',
       zh: '我担任队长，带队获得全国大学生数学建模大赛**上海市二等奖**。' },
@@ -124,16 +127,20 @@ const homepage = {
 
   applications: [
     {
+      en: '**CTFlow: Irregular Time Series Forecasting with Continuous-Time Tokenization and Flow Matching** — Advanced track of ECNU’s 2026 Academic Excellence Program for Future Leaders. One of 27 projects selected university-wide, with **CNY 15,000** in funding.',
+      zh: '**CTFlow：结合连续时间分词与流匹配的不规则时间序列预测** ｜ 华东师范大学 2026 年度未来领军英才卓越学术计划进阶项目。全校共立项 27 项，本项目获资助 **15,000 元**。'
+    },
+    {
+      en: '**Robot Motion Planning Software Using Piecewise-PGWO in the PAD Control Framework** (June 2025) — ECNU’s 2025 Academic Excellence Program, preparatory track. **Completed at the municipal level.**',
+      zh: '**PAD控制框架下基于Piecewise-PGWO的机器人运动规划软件**（2025 年 6 月）｜华东师范大学 2025 年度卓越学术培育项目，**市级结项**。'
+    },
+    {
       en: '[SEER](https://github.com/decisionintelligence/SEER) — PyTorch implementation and experiment scripts for robust time series forecasting.',
       zh: '[SEER](https://github.com/decisionintelligence/SEER) ｜ 鲁棒时间序列预测模型的 PyTorch 实现与实验脚本。'
     },
     {
       en: '[BITS](https://anonymous.4open.science/r/BITS-8F2E/) — Evaluation code for comparing forecasting methods on irregularly sampled data.',
       zh: '[BITS](https://anonymous.4open.science/r/BITS-8F2E/) ｜ 用于比较不规则采样数据预测方法的评测代码。'
-    },
-    {
-      en: '**Robot Motion Planning Software Using Piecewise-PGWO in the PAD Control Framework** (June 2025) — ECNU’s 2025 Academic Excellence Program. **Completed at the municipal level.**',
-      zh: '**PAD控制框架下基于Piecewise-PGWO的机器人运动规划软件**（2025 年 6 月）｜华东师范大学 2025 年度卓越学术培育项目，**市级结项**。'
     }
   ],
   services: [
