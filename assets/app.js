@@ -66,7 +66,7 @@
   function renderProfile() {
     const contacts = [
       ['email', data.email, data.email && 'mailto:' + data.email],
-      ['wechat', data.wechat, data.wechat ? '#wechat' : ''],
+      ['wechat', 'WeChat', data.wechat ? '#wechat' : ''],
       ['scholar', 'Google Scholar', data.scholar],
       ['dblp', 'DBLP', data.dblp],
       ['github', 'GitHub', data.github],
@@ -376,7 +376,7 @@
     } else if (action === 'bib') {
       heading = `BibTeX · ${tr(paper.name)}`;
       const text = bibtex(paper);
-      body = `<pre id="bibtext" tabindex="0">${escape(text)}</pre>
+      body = `<pre id="bibtext" data-copy-source tabindex="0">${escape(text)}</pre>
         <div class="dialog-controls"><button class="action" type="button" id="copy">${t('Copy BibTeX','复制 BibTeX')}</button>
         <a class="action" download="${escape(paper.id)}.bib" href="data:text/plain;charset=utf-8,${encodeURIComponent(text)}">${t('Download .bib','下载 .bib')}</a>
         <span id="copy-status" role="status"></span></div>`;
@@ -384,8 +384,12 @@
       heading = t('Curriculum Vitae', '学术简历');
       body = `<button type="button" id="print" class="action">${t('Print / Save PDF','打印 / 保存 PDF')}</button>${cvContent()}`;
     } else if (action === 'wechat') {
-      heading = t('WeChat', '微信');
-      body = `<p>${tr(data.wechat)}</p>`;
+      heading = t('WeChat ID', '微信号');
+      body = `<div class="dialog-controls">
+        <span data-copy-source>${tr(data.wechat)}</span>
+        <button class="action" type="button" id="copy">${t('Copy ID', '复制微信号')}</button>
+      </div>
+      <p id="copy-status" role="status"></p>`;
     } else return;
     dialog.className = action + '-dialog';
     dialog.innerHTML = `<div class="dialog-bar"><h2 id="dialog-title">${heading}</h2>
@@ -395,16 +399,24 @@
     $('.close').onclick = () => dialog.close();
     if ($('#print')) $('#print').onclick = () => window.print();
     if ($('#copy')) $('#copy').onclick = async () => {
+      const source = dialog.querySelector('[data-copy-source]');
       const status = $('#copy-status');
+      status.textContent = '';
       try {
-        await navigator.clipboard.writeText($('#bibtext').textContent);
-        status.textContent = t('Copied!', '已复制');
+        await navigator.clipboard.writeText(source.textContent);
       } catch {
+        if (!dialog.open || !source.isConnected) return;
         const selection = window.getSelection();
-        selection.selectAllChildren($('#bibtext'));
-        const copied = document.execCommand('copy');
-        status.textContent = copied ? t('Copied!', '已复制') : t('Select and copy the text above.', '请手动复制上方选中的文本。');
+        selection.selectAllChildren(source);
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        if (!copied) {
+          status.textContent = t('Copy the selected text manually.', '请手动复制选中的内容。');
+          return;
+        }
+        selection.removeAllRanges();
       }
+      status.textContent = t('Copied!', '已复制');
     };
   }
 
