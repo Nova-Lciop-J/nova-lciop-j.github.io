@@ -71,9 +71,9 @@ const homepage = {
     { date: '2026-05',
       en: 'Our paper [SEER](https://arxiv.org/abs/2602.00589) on robust time series forecasting was accepted at **ICML 2026**.',
       zh: '我们关于鲁棒时间序列预测的论文 [SEER](https://arxiv.org/abs/2602.00589) 被 **ICML 2026** 录用。' },
-    { date: '2026',
-      en: '**CTFlow** was one of 27 projects selected university-wide for the advanced track of ECNU’s Academic Excellence Program for Future Leaders. The project received **CNY 15,000** in funding.',
-      zh: '**CTFlow** 获批华东师范大学未来领军英才卓越学术计划进阶项目，获得 **15,000 元**项目经费。全校仅 27 个项目入选。' },
+    { date: '2026-05',
+      en: 'On May 25, ECNU announced that **CTFlow**, the project I lead, was awarded **CNY 15,000** under the Academic Excellence Program for Future Leading Talents. Of the 27 advanced projects selected university-wide, three were from the School of Data Science and Engineering.',
+      zh: '5 月 25 日，华东师范大学公布了 2026 年度未来领军英才卓越学术计划进阶项目立项名单。我负责的 **CTFlow** 获批 **15,000 元**研究经费。全校共立项 27 项，其中数据科学与工程学院 3 项。' },
     { date: '2025-11',
       en: 'I led our team to **Second Prize** in the Shanghai Division of the China Undergraduate Mathematical Contest in Modeling.',
       zh: '我担任队长，带队获得全国大学生数学建模大赛**上海市二等奖**。' },
@@ -132,8 +132,8 @@ const homepage = {
 
   applications: [
     {
-      en: '**CTFlow: Irregular Time Series Forecasting with Continuous-Time Tokenization and Flow Matching** — Advanced track of ECNU’s 2026 Academic Excellence Program for Future Leaders. One of 27 projects selected university-wide, with **CNY 15,000** in funding.',
-      zh: '**CTFlow：结合连续时间分词与流匹配的不规则时间序列预测** ｜ 华东师范大学 2026 年度未来领军英才卓越学术计划进阶项目。全校共立项 27 项，本项目获资助 **15,000 元**。'
+      en: '**CTFlow: Irregular Time Series Forecasting with Continuous-Time Tokenization and Flow Matching** — **Project Lead**, East China Normal University Academic Excellence Program for Future Leading Talents (Advanced Project, Grant No. 2026ZY-017). May 2026 · 1 year · **CNY 15,000** · 1 of 27 university-wide.',
+      zh: '**CTFlow：结合连续时间分词与流匹配的不规则时间序列预测**（**项目负责人**）｜华东师范大学 2026 年度未来领军英才卓越学术计划进阶项目（编号 2026ZY-017）。2026 年 5 月立项，研究周期 1 年，资助金额 **15,000 元**。全校共立项 27 项。'
     },
     {
       en: '**Robot Motion Planning Software Using Piecewise-PGWO in the PAD Control Framework** (June 2025) — ECNU’s 2025 Academic Excellence Program, preparatory track. **Completed at the municipal level.**',
