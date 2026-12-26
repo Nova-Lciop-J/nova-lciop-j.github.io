@@ -72,8 +72,8 @@ const homepage = {
       en: 'Our paper [SEER](https://arxiv.org/abs/2602.00589) on robust time series forecasting was accepted at **ICML 2026**.',
       zh: '我们关于鲁棒时间序列预测的论文 [SEER](https://arxiv.org/abs/2602.00589) 被 **ICML 2026** 录用。' },
     { date: '2026-05',
-      en: 'On May 25, ECNU announced that **CTFlow**, the project I lead, was awarded **CNY 15,000** under the Academic Excellence Program for Future Leading Talents. Of the 27 advanced projects selected university-wide, three were from the School of Data Science and Engineering.',
-      zh: '5 月 25 日，华东师范大学公布了 2026 年度未来领军英才卓越学术计划进阶项目立项名单。我负责的 **CTFlow** 获批 **15,000 元**研究经费。全校共立项 27 项，其中数据科学与工程学院 3 项。' },
+      en: 'On May 25, ECNU announced that **CTFlow**, the project I lead, was one of 27 advanced projects selected university-wide for the Academic Excellence Program for Future Leading Talents. The project was awarded **CNY 15,000**.',
+      zh: '5 月 25 日，华东师范大学公布了 2026 年度未来领军英才卓越学术计划进阶项目立项名单。我负责的 **CTFlow** 获批 **15,000 元**研究经费。全校共立项 27 项。' },
     { date: '2025-11',
       en: 'I led our team to **Second Prize** in the Shanghai Division of the China Undergraduate Mathematical Contest in Modeling.',
       zh: '我担任队长，带队获得全国大学生数学建模大赛**上海市二等奖**。' },
@@ -81,8 +81,8 @@ const homepage = {
       en: 'I began researching **time series** at [East China Normal University’s Decision Intelligence Lab](https://decisionintelligence.github.io/), with [Prof. Jilin Hu](https://hujilin1229.github.io/) as my advisor and [Xiangfei Qiu](https://qiu69.github.io/) as my mentor.',
       zh: '在导师[胡吉林](https://hujilin1229.github.io/)教授的指导和[邱翔飞](https://qiu69.github.io/)学长的带领下，我开始在[华东师范大学决策智能实验室](https://decisionintelligence.github.io/)研究**时间序列**。' },
     { date: '2025-06',
-      en: 'As part of ECNU’s **2025 Academic Excellence Program**, I worked on path planning and obstacle avoidance for mobile robots using Piecewise-PGWO.',
-      zh: '我参与了华东师范大学**2025 年度卓越学术培育项目**，研究如何用 Piecewise-PGWO 为移动机器人规划路径、避开障碍物。' }
+      en: 'As part of ECNU’s **2025 Academic Excellence Program**, I led a project on path planning and obstacle avoidance for mobile robots using Piecewise-PGWO.',
+      zh: '我主持了华东师范大学**2025 年度卓越学术培育项目**，研究如何用 Piecewise-PGWO 为移动机器人规划路径、避开障碍物。' }
   ],
 
   // 标签按这个顺序显示，网页只展示有论文的标签。first 表示第一作者或共同一作。
@@ -136,8 +136,8 @@ const homepage = {
       zh: '**CTFlow：结合连续时间分词与流匹配的不规则时间序列预测**（**项目负责人**）｜华东师范大学 2026 年度未来领军英才卓越学术计划进阶项目（编号 2026ZY-017）。2026 年 5 月立项，研究周期 1 年，资助金额 **15,000 元**。全校共立项 27 项。'
     },
     {
-      en: '**Robot Motion Planning Software Using Piecewise-PGWO in the PAD Control Framework** (June 2025) — ECNU’s 2025 Academic Excellence Program, preparatory track. **Completed at the municipal level.**',
-      zh: '**PAD控制框架下基于Piecewise-PGWO的机器人运动规划软件**（2025 年 6 月）｜华东师范大学 2025 年度卓越学术培育项目，**市级结项**。'
+      en: '**Robot Motion Planning Software Using Piecewise-PGWO in the PAD Control Framework** (June 2025) — **Project Lead**, ECNU Academic Excellence Program (preparatory track). **Completed at the municipal level.**',
+      zh: '**PAD控制框架下基于Piecewise-PGWO的机器人运动规划软件**（**项目负责人**）｜华东师范大学 2025 年度卓越学术培育项目（2025 年 6 月），**市级结项**。'
     },
     {
       en: '[SEER](https://github.com/decisionintelligence/SEER) — PyTorch implementation and experiment scripts for robust time series forecasting.',
