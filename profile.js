@@ -130,14 +130,27 @@ const homepage = {
     }
   ],
 
+  // 有编号的项目统一显示标题、角色、编号、年月和说明。普通代码项目仍可只填 en 和 zh。
   applications: [
     {
-      en: '**CTFlow: Irregular Time Series Forecasting with Continuous-Time Tokenization and Flow Matching** — **Project Lead**, East China Normal University Academic Excellence Program for Future Leading Talents (Advanced Project, Grant No. 2026ZY-017). May 2026 · 1 year · **CNY 15,000** · 1 of 27 university-wide.',
-      zh: '**CTFlow：结合连续时间分词与流匹配的不规则时间序列预测**（**项目负责人**）｜华东师范大学 2026 年度未来领军英才卓越学术计划进阶项目（编号 2026ZY-017）。2026 年 5 月立项，研究周期 1 年，资助金额 **15,000 元**。全校共立项 27 项。'
+      title: {
+        en: 'CTFlow: Irregular Time Series Forecasting with Continuous-Time Tokenization and Flow Matching',
+        zh: 'CTFlow：结合连续时间分词与流匹配的不规则时间序列预测'
+      },
+      role: { en: 'Project Lead', zh: '项目负责人' },
+      number: '2026ZY-017', date: '2026-05',
+      en: 'East China Normal University Academic Excellence Program for Future Leading Talents (Advanced Project). 1 year · **CNY 15,000** · 1 of 27 university-wide.',
+      zh: '华东师范大学 2026 年度未来领军英才卓越学术计划进阶项目。研究周期 1 年，资助金额 **15,000 元**。全校共立项 27 项。'
     },
     {
-      en: '**Robot Motion Planning Software Using Piecewise-PGWO in the PAD Control Framework** (June 2025) — **Project Lead**, ECNU Academic Excellence Program (preparatory track, Project No. 202610269378S). **Completed at the municipal level.**',
-      zh: '**PAD控制框架下基于Piecewise-PGWO的机器人运动规划软件**（**项目负责人**）｜华东师范大学 2025 年度卓越学术培育项目（2025 年 6 月，编号 202610269378S），**市级结项**。'
+      title: {
+        en: 'Robot Motion Planning Software Using Piecewise-PGWO in the PAD Control Framework',
+        zh: 'PAD控制框架下基于Piecewise-PGWO的机器人运动规划软件'
+      },
+      role: { en: 'Project Lead', zh: '项目负责人' },
+      number: '202610269378S', date: '2025-06',
+      en: 'ECNU Academic Excellence Program (preparatory track). **Completed at the municipal level.**',
+      zh: '华东师范大学 2025 年度卓越学术培育项目，**市级结项**。'
     },
     {
       en: '[SEER](https://github.com/decisionintelligence/SEER) — PyTorch implementation and experiment scripts for robust time series forecasting.',

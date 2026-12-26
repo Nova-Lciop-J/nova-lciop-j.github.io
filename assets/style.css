@@ -371,6 +371,33 @@ sup { font-size: .69em; }
 .no-papers { margin-top: 20px; }
 #awards li::marker, #applications li::marker { color: var(--accent); }
 
+/* Numbered projects share the same layout on the homepage and CV. */
+.project-meta {
+  display: grid;
+  grid-template-columns: max-content 14.5em max-content;
+  align-items: baseline;
+  column-gap: 1em;
+  margin-block: .24em;
+  font: 500 .9em/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.project-meta strong { color: var(--accent); }
+.project-details strong { white-space: nowrap; }
+.project-meta time { color: inherit; font-weight: inherit; }
+.project-meta span, .project-meta time { padding-inline-start: 1em; border-inline-start: 1px solid var(--line); }
+@media screen and (max-width: 560px) {
+  .project-meta { grid-template-columns: 1fr 6.25em; gap: .15em .5em; font-size: 13px; }
+  .project-meta strong { grid-column: 1 / -1; }
+  .project-meta span { padding: 0; border: 0; }
+  .project-meta time { padding-inline-start: .5em; }
+}
+@media screen and (max-width: 360px) {
+  .project-meta { grid-template-columns: 1fr; }
+  .project-meta time { padding: 0; border: 0; }
+}
+
 /* Shared detail window */
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
@@ -597,7 +624,7 @@ html[data-motion-paused] *::after { transition: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-@page { size: A4; margin: 14mm 16mm; }
+@page { size: A4; margin: 13mm 16mm; }
 @media print, (forced-colors: active) {
   #ocean { display: none; }
 }
@@ -615,9 +642,9 @@ html[data-motion-paused] *::after { transition: none !important; }
   .cv-sheet { font-size: 10.6pt; line-height: 1.22; margin: 0; }
   html[lang="zh-CN"] .cv-sheet { font-size: 10.5pt; line-height: 1.45; }
   .cv-sheet h1 { font-size: 20pt; }
-  .cv-sheet h2, html[lang="zh-CN"] .cv-sheet h2 { font-size: 14pt; margin: 10px 0 5px; }
-  html[lang="en"] .cv-sheet h2 { margin-block: 8px 3px; }
-  .cv-sheet li + li { margin-top: 3px; }
+  .cv-sheet h2, html[lang="zh-CN"] .cv-sheet h2 { font-size: 14pt; margin: 8px 0 3px; }
+  .cv-sheet li + li { margin-top: 2px; }
+  .cv-sheet .project-meta { margin: 0; font-family: inherit; font-size: .94em; line-height: 1.2; }
   .cv-sheet ol em { font-size: .94em; }
   .layout { display: block; width: 100%; padding: 0; }
   #profile { position: static; padding: 0; }

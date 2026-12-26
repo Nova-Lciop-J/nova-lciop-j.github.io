@@ -163,13 +163,33 @@
       links.join(t(' and ', ' 和 ')) + t('.', '。') : '';
   }
 
-  function newsEntry(entry) {
-    const [year, month] = entry.date.split('-');
-    const months = 'Jan. Feb. Mar. Apr. May Jun. Jul. Aug. Sep. Oct. Nov. Dec.'.split(' ');
-    const date = month
+  function formatDate(value, abbreviated = false) {
+    const [year, month] = value.split('-');
+    const months = (abbreviated
+      ? 'Jan. Feb. Mar. Apr. May Jun. Jul. Aug. Sep. Oct. Nov. Dec.'
+      : 'January February March April May June July August September October November December').split(' ');
+    return month
       ? t(months[+month-1] + ' ' + year, year + ' 年 ' + Number(month) + ' 月')
       : t(year, year + ' 年');
-    return `<li><time datetime="${escape(entry.date)}">[${date}]</time> ${rich(entry)}</li>`;
+  }
+
+  function newsEntry(entry) {
+    return `<li><time datetime="${escape(entry.date)}">[${formatDate(entry.date, true)}]</time> ${rich(entry)}</li>`;
+  }
+
+  function projectList() {
+    return `<ul>${data.applications.map(project => {
+      if (!project.number) return `<li>${rich(project)}</li>`;
+      return `<li class="project">
+        <strong class="project-title">${tr(project.title)}</strong>
+        <div class="project-meta">
+          <strong>${tr(project.role)}</strong>
+          <span>${t('Project No.', '项目编号')} ${escape(project.number)}</span>
+          <time datetime="${escape(project.date)}">${formatDate(project.date)}</time>
+        </div>
+        <div class="project-details">${rich(project)}</div>
+      </li>`;
+    }).join('')}</ul>`;
   }
 
   const pubTitle = () => t('Publications', '论文');
@@ -182,7 +202,7 @@
       news: () => `<div class="news-window" tabindex="0" role="region" aria-labelledby="news-title">
         <ul>${data.news.map(newsEntry).join('')}</ul></div>`,
       publications: renderPublicationSection,
-      applications: () => list(data.applications),
+      applications: projectList,
       services: serviceList,
       awards: () => list(data.awards)
     };
@@ -360,7 +380,7 @@
       ${data.papers.length ? `<h2>${pubTitle()}</h2>
         <ol>${data.papers.map(p => `<li><span class="paper-title">${paperTitle(p)}</span>
           <em>[${venue(p)}]</em><br>${authorLine(p)}</li>`).join('')}</ol>` : ''}
-      ${data.applications.length ? `<h2>${t('Projects', '项目')}</h2>${list(data.applications)}` : ''}
+      ${data.applications.length ? `<h2>${t('Projects', '项目')}</h2>${projectList()}` : ''}
       ${data.services.length === 1 ? `<h2>${tr(data.services[0].title)}</h2>${list(data.services[0].items)}` :
         data.services.length ? `<h2>${t('Services', '服务经历')}</h2>${serviceList()}` : ''}
       ${data.awards.length ? `<h2>${t('Awards', '荣誉奖励')}</h2>${list(data.awards)}` : ''}
