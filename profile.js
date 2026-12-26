@@ -45,8 +45,8 @@ const homepage = {
   // 日期格式为 YYYY-MM 或 YYYY，按希望展示的顺序填写。
   news: [
     { date: '2026-12',
-      en: `Jiahong Lü and I proposed a question on causal sparse attention. It was **shortlisted** for the Independent Exploration track of the Ministry of Education’s 5th “Questions and Conjectures” program. Of the nine computer science questions shortlisted nationwide, ours was the only one from ECNU. ${questionsSources.en}`,
-      zh: `我与吕佳鸿同学共同提出的因果稀疏注意力研究问题**入围**教育部第五届“提问与猜想”活动自主探索板块。全国计算机科学领域仅有 9 个问题入围，其中华东师范大学仅此一项。${questionsSources.zh}` },
+      en: `We proposed a question on causal sparse attention. It was **shortlisted** for the Independent Exploration track of the Ministry of Education’s 5th “Questions and Conjectures” program. Of the nine computer science questions shortlisted nationwide, ours was the only one from ECNU. ${questionsSources.en}`,
+      zh: `我们提出的因果稀疏注意力研究问题**入围**教育部第五届“提问与猜想”活动自主探索板块。全国计算机科学领域仅有 9 个问题入围，其中华东师范大学仅此一项。${questionsSources.zh}` },
     { date: '2026-12',
       en: 'Competing solo, I won a **National First Prize** in the Algorithm Innovation Track of the [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/) (AIC).',
       zh: '我单人成队，独立完成参赛作品，获得[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛）**国家级一等奖**。' },
