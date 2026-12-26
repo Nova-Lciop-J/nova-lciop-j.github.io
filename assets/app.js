@@ -3,8 +3,10 @@
   // Use the same public list for the page, filters, citations and printable CV.
   const data = {
     ...homepage,
-    papers: homepage.papers.filter(p => !p.tags.includes('review') &&
-      (!p.tags.includes('preprint') || (p.venue === 'arXiv' && p.arxiv)))
+    papers: homepage.papers
+      .filter(p => !p.tags.includes('review') &&
+        (!p.tags.includes('preprint') || (p.venue === 'arXiv' && p.arxiv)))
+      .sort((a, b) => Number(b.tags.includes('first')) - Number(a.tags.includes('first')))
   };
   const root = document.documentElement;
   const $ = selector => document.querySelector(selector);
@@ -34,7 +36,8 @@
   const venue = p => [tr(p.venue), p.year].filter(Boolean).join(' ');
   const filters = {
     mode: 'any',
-    topics: new Set(data.papers.some(p => p.tags.includes('first')) ? ['first'] : []),
+    expanded: false,
+    topics: new Set(),
     years: new Set()
   };
 
@@ -237,25 +240,37 @@
     const topics = order.filter(key => counts.has(key)).map(key =>
       tagButton('topics', key, tagLabel(key), counts.get(key))).join('');
     const dates = [...years.keys()].sort((a,b) => b-a).map(y => tagButton('years', y, y, years.get(y))).join('');
+    const quick = [
+      ['', t('All', '全部'), all],
+      ['first', t('First Author', '第一作者'), counts.get('first')],
+      ['ccf-a', tagLabel('ccf-a'), counts.get('ccf-a')]
+    ].filter(([, , count]) => count).map(([key, label, count]) =>
+      tagButton('quick', key, label, count)).join('');
     const mode = t('Match', '组合方式');
     return `<div class="filters">
-      <p>${counts.has('first') ? t('First and co-first author papers are shown by default. ', '默认展示第一作者和共同第一作者论文。') : ''}
-        ${t('Choose topics or years to filter the list. “Any” includes papers matching any selection. “All” requires every selected topic and one of the selected years.', '可按标签和年份筛选。选择“并集”时，匹配任意一项即可。选择“交集”时，论文须符合所有已选标签，年份符合已选年份之一。')}</p>
-      <div class="chip-row modes" role="group" aria-label="${mode}">
-        <strong>${mode}</strong>
-        ${tagButton('mode', 'any', t('Any (Union)', '任一（并集）'))}
-        ${tagButton('mode', 'all', t('All (Intersection)', '全部（交集）'))}
+      <div class="filter-bar">
+        <div class="chip-row quick-filters" role="group" aria-label="${t('Quick filters', '快捷筛选')}">${quick}</div>
+        <div class="filter-tools">
+          <span role="status" id="summary"></span>
+          <button type="button" class="text-button" id="more-filters" aria-controls="advanced-filters"
+            aria-expanded="${filters.expanded}">${t('More Filters', '更多筛选')}</button>
+        </div>
       </div>
-      <h3 id="topics-label">${t('Filter by topic', '按标签筛选')}</h3>
-      <div class="chip-row" role="group" aria-labelledby="topics-label">
-        ${tagButton('topics', '', t('All Topics', '全部标签'), all)}${topics}
-      </div>
-      <h3 id="years-label">${t('Filter by year', '按年份筛选')}</h3>
-      <div class="chip-row" role="group" aria-labelledby="years-label">
-        ${tagButton('years', '', t('All Years', '全部年份'), all)}${dates}
-      </div>
-      <div class="filter-footer"><span role="status" id="summary"></span>
-        <button class="text-button" type="button" data-filter="clear">${t('Show all', '查看全部')}</button>
+      <div id="advanced-filters" ${filters.expanded ? '' : 'hidden'}>
+        <div class="chip-row modes" role="group" aria-label="${mode}">
+          <strong>${mode}</strong>
+          ${tagButton('mode', 'any', t('Any (Union)', '任一（并集）'))}
+          ${tagButton('mode', 'all', t('All (Intersection)', '全部（交集）'))}
+        </div>
+        <p>${t('Choose Any to match at least one topic or year. Choose All to require every selected topic and, if specified, one of the selected years.', '选择并集时，匹配任一标签或年份即可。选择交集时，论文须符合全部已选标签和任一已选年份。')}</p>
+        <h3 id="topics-label">${t('Filter by topic', '按标签筛选')}</h3>
+        <div class="chip-row" role="group" aria-labelledby="topics-label">
+          ${tagButton('topics', '', t('All Topics', '全部标签'), all)}${topics}
+        </div>
+        <h3 id="years-label">${t('Filter by year', '按年份筛选')}</h3>
+        <div class="chip-row" role="group" aria-labelledby="years-label">
+          ${tagButton('years', '', t('All Years', '全部年份'), all)}${dates}
+        </div>
       </div>
     </div>
     <div class="papers" tabindex="0" role="region" aria-label="${pubTitle()}">
@@ -308,16 +323,32 @@
     return (!topics.size && !years.size) || yearMatch || p.tags.some(tag => topics.has(tag));
   }
 
+  function setFiltersExpanded(expanded) {
+    filters.expanded = expanded;
+    $('#more-filters').setAttribute('aria-expanded', String(expanded));
+    $('#advanced-filters').hidden = !expanded;
+    updateNav();
+  }
+
   function applyFilters() {
     const visible = data.papers.filter(matches);
     const ids = new Set(visible.map(p => p.id));
     document.querySelectorAll('.paper').forEach(el => { el.hidden = !ids.has(el.dataset.paper); });
+    // A quick filter is active only when it exactly describes the full selection.
+    const { topics, years } = filters;
     document.querySelectorAll('.chip').forEach(el => {
       const {filter, value} = el.dataset;
-      const field = filters[filter];
-      const active = filter === 'mode' ? field === value : (value ? field.has(value) : field.size === 0);
+      let active;
+      if (filter === 'quick') {
+        active = !years.size && (value ? topics.size === 1 && topics.has(value) : !topics.size);
+      } else if (filter === 'mode') {
+        active = filters.mode === value;
+      } else {
+        active = value ? filters[filter].has(value) : !filters[filter].size;
+      }
       el.setAttribute('aria-pressed', String(active));
     });
+    $('#more-filters').classList.toggle('custom', !$('.quick-filters [aria-pressed="true"]'));
     const all = data.papers.length;
     const n = visible.length;
     $('#summary').textContent = t(`Showing ${n} of ${all} papers`, `显示 ${n} 篇，共 ${all} 篇论文`);
@@ -334,9 +365,10 @@
   function filterPapers(button) {
     const {filter, value} = button.dataset;
     if (filter === 'mode') filters.mode = value;
-    else if (filter === 'clear') {
+    else if (filter === 'quick') {
       filters.topics.clear();
       filters.years.clear();
+      if (value) filters.topics.add(value);
     } else {
       const set = filters[filter];
       if (!value) set.clear();
@@ -345,9 +377,11 @@
     }
     applyFilters();
     if (button.closest('.paper')) {
-      const matching = [...document.querySelectorAll('.filters .chip')].find(b => b.dataset.value === value);
+      const matching = [...document.querySelectorAll('#advanced-filters [data-filter="topics"]')]
+        .find(b => b.dataset.value === value);
+      setFiltersExpanded(true);
       matching?.focus({preventScroll: true});
-      $('.filters').scrollIntoView({block: 'nearest'});
+      $('.filters').scrollIntoView({block: 'start'});
     }
     updateNav();
   }
@@ -578,6 +612,7 @@
     setMenu(false);
     if (btn?.id === 'theme') switchTheme();
     else if (btn?.id === 'language') switchLanguage();
+    else if (btn?.id === 'more-filters') setFiltersExpanded(!filters.expanded);
     else if (btn?.dataset.filter) filterPapers(btn);
     else if (btn?.dataset.action) {
       const id = btn.closest('.paper')?.dataset.paper;
