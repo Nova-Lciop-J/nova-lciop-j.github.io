@@ -3,6 +3,11 @@
 const honorsProgramUrl = 'https://zyxy.ecnu.edu.cn/_upload/article/files/d8/92/d2466e194eb8b76018d818081c73/bfe64429-bb66-4c8b-a2cd-9b216ddc4090.pdf';
 const evoMindUrl = 'https://www.ecnu.edu.cn/info/1094/73312.htm#:~:text=7.%20%E7%94%9F%E6%95%B0%2DEvoMind';
 const questionsShortlistUrl = 'https://mp.weixin.qq.com/s/xl9DVXtfu2HY3h18vHE2ew';
+const questionsReportUrl = 'https://mp.weixin.qq.com/s/170ERISdSkDVozULhnwoog';
+const questionsSources = {
+  en: `[ECNU report](${questionsReportUrl}) · [National list](${questionsShortlistUrl})`,
+  zh: `[学校报道](${questionsReportUrl}) · [全国名单](${questionsShortlistUrl})`
+};
 
 const homepage = {
   name: { en: 'Tianen Shen', zh: '沈天恩' },
@@ -40,8 +45,8 @@ const homepage = {
   // 日期格式为 YYYY-MM 或 YYYY，按希望展示的顺序填写。
   news: [
     { date: '2026-12',
-      en: `My question on causal sparse attention with perfect-square lags and local windows was **shortlisted** for the Independent Exploration track of the Chinese Ministry of Education’s [5th “Questions and Conjectures” program](${questionsShortlistUrl}) (Computer Science, No. 43).`,
-      zh: `我提出的研究问题**入围**[教育部第五届“提问与猜想”活动](${questionsShortlistUrl})自主探索板块（计算机科学，第 43 项）。能否结合完全平方数滞后与局部窗口，让因果稀疏注意力以更低的计算开销保留长程检索与语言建模能力？` },
+      en: `Under Xinglong Yang’s guidance, Jiahong Lü and I proposed a question on causal sparse attention. It was **shortlisted** for the Independent Exploration track of the Ministry of Education’s 5th “Questions and Conjectures” program. Of the nine computer science questions shortlisted nationwide, ours was the only one from ECNU. ${questionsSources.en}`,
+      zh: `在杨兴龙老师的指导下，我与吕佳鸿同学共同提出的因果稀疏注意力研究问题**入围**教育部第五届“提问与猜想”活动自主探索板块。全国计算机科学领域仅有 9 个问题入围，其中华东师范大学仅此一项。${questionsSources.zh}` },
     { date: '2026-12',
       en: 'Competing solo, I won a **National First Prize** in the Algorithm Innovation Track of the [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/) (AIC).',
       zh: '我单人成队，独立完成参赛作品，获得[全球校园人工智能算法精英大赛](https://www.aicomp.cn/)（算法创新赛）**国家级一等奖**。' },
@@ -158,8 +163,8 @@ const homepage = {
   ],
   awards: [
     {
-      en: `**Shortlisted** for a question on causal sparse attention, [5th “Questions and Conjectures” program](${questionsShortlistUrl}), Ministry of Education of China, Independent Exploration track (No. 43), December 2026`,
-      zh: `[教育部第五届“提问与猜想”活动](${questionsShortlistUrl})自主探索板块，**入围**（计算机科学，第 43 项，因果稀疏注意力），2026 年 12 月`
+      en: `**Shortlisted**, Ministry of Education’s 5th “Questions and Conjectures” program, Independent Exploration track, December 2026. Our question was the only one from ECNU among the nine shortlisted nationwide in computer science. ${questionsSources.en}`,
+      zh: `教育部第五届“提问与猜想”活动自主探索板块**入围**（计算机科学领域全国 9 项，校内唯一），2026 年 12 月。${questionsSources.zh}`
     },
     {
       en: '**National First Prize** (Solo Entry), [Global Campus Artificial Intelligence Algorithm Elite Competition](https://www.aicomp.cn/), Algorithm Innovation Track, December 2026',
